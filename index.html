@@ -1,0 +1,3189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EcoBocado – Postres comestibles 100% naturales. Delicioso para ti, bueno para el planeta. Oruro, Bolivia.">
+  <meta name="theme-color" content="#087BCE">
+  <title>EcoBocado | Delicioso para ti, bueno para el planeta 🌿</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@600;700;800&family=Baloo+2:wght@500;600;700;800;900&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+  /* ============================================================
+     VARIABLES
+  ============================================================ */
+  :root {
+    --azul:      #087BCE;
+    --cielo:     #00AEEF;
+    --celeste:   #65C8F0;
+    --pastel:    #BDEBFF;
+    --hielo:     #F0FAFF;
+    --azul-dark: #055a99;
+    --text:      #0d2d47;
+    --text-m:    #2a6080;
+    --text-lt:   #4a90b8;
+    --shadow:    0 10px 36px rgba(8,123,206,.18);
+    --shadow-sm: 0 4px 18px rgba(8,123,206,.12);
+    --r:         20px;
+    --r-sm:      12px;
+    --font-t: 'Baloo 2', sans-serif;
+    --font-display: 'Bodoni Moda', 'Didot', 'Bodoni MT', serif;
+    --font-b: 'Nunito', sans-serif;
+  }
+
+  /* ============================================================
+     RESET & BASE
+  ============================================================ */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body {
+    font-family: var(--font-b); color: var(--text); line-height: 1.65; overflow-x: hidden;
+    /* Fondo global de la marca: mantener images/fonoo.jpg junto al HTML. */
+    background-color: #c8e9fb;
+    background-image: linear-gradient(rgba(224,246,255,.76), rgba(224,246,255,.76)), url("images/fonoo.jpg");
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+  img  { display: block; max-width: 100%; }
+  a    { color: inherit; text-decoration: none; }
+  button, input, textarea, select { font: inherit; }
+
+  /* ============================================================
+     TOP BAR
+  ============================================================ */
+  .top-bar {
+    background: linear-gradient(90deg, var(--azul-dark), var(--azul));
+    color: #fff; font-size: 13px; font-weight: 700;
+    padding: 7px 24px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .top-bar .social-mini { display: flex; gap: 10px; }
+  .top-bar .social-mini a { color: #fff; opacity: .85; transition: opacity .2s; }
+  .top-bar .social-mini a:hover { opacity: 1; }
+
+  /* ============================================================
+     HEADER
+  ============================================================ */
+  .site-header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,.97); backdrop-filter: blur(14px);
+    box-shadow: 0 2px 20px rgba(8,123,206,.14);
+    padding: 0 clamp(16px,4vw,56px);
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    height: 72px;
+  }
+
+  /* Logo real: images/logo.png */
+  .logo-wrap { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .logo-img  { height: 54px; width: auto; object-fit: contain; display: block; filter: drop-shadow(0 2px 8px rgba(8,123,206,.18)); }
+  .logo-text { line-height: 1.1; }
+  .logo-text strong {
+    display: block; font-family: var(--font-t); font-size: 22px; font-weight: 900;
+    background: linear-gradient(135deg, var(--azul), var(--cielo));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .logo-text small { font-size: 10px; color: var(--text-lt); font-weight: 700; }
+
+  .main-nav { display: flex; align-items: center; gap: 2px; list-style: none; }
+  .main-nav li a {
+    display: flex; align-items: center; gap: 5px;
+    padding: 8px 13px; border-radius: 24px;
+    font-size: 14px; font-weight: 800; color: var(--text);
+    transition: background .2s, color .2s; white-space: nowrap;
+  }
+  .main-nav li a:hover, .main-nav li a.active { background: var(--pastel); color: var(--azul); }
+
+  .header-icons { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .icon-btn {
+    width: 40px; height: 40px; border: none; border-radius: 50%;
+    background: var(--pastel); color: var(--azul); font-size: 17px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background .2s, transform .2s; position: relative; text-decoration: none;
+  }
+  .icon-btn:hover { background: var(--celeste); color: white; transform: scale(1.07); }
+  .cart-badge {
+    position: absolute; top: -3px; right: -3px;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: #e53935; color: white; font-size: 10px; font-weight: 900;
+    display: none; align-items: center; justify-content: center;
+  }
+  .search-wrap { position: relative; flex-shrink: 0; }
+  .search-input {
+    width: 180px; padding: 8px 36px 8px 14px;
+    border: 2px solid var(--pastel); border-radius: 24px;
+    background: var(--hielo); font-size: 13px; font-weight: 700;
+    color: var(--text); outline: none; transition: border-color .2s, width .3s;
+  }
+  .search-input:focus { border-color: var(--cielo); width: 220px; }
+  .search-btn {
+    position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+    background: none; border: none; cursor: pointer; color: var(--text-lt); font-size: 15px;
+  }
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    cursor: pointer; background: none; border: none; padding: 6px;
+  }
+  .hamburger span { width: 24px; height: 2.5px; background: var(--azul); border-radius: 2px; display: block; transition: .3s; }
+
+  /* ============================================================
+     BTN
+  ============================================================ */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 26px; border-radius: 32px; border: none;
+    font-family: var(--font-b); font-weight: 900; font-size: 15px;
+    cursor: pointer; text-decoration: none;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(8,123,206,.28); }
+  .btn-primary { background: linear-gradient(135deg, var(--azul), var(--cielo)); color: white; }
+  .btn-white   { background: white; color: var(--azul); box-shadow: 0 4px 16px rgba(8,123,206,.2); }
+  .btn-outline { background: rgba(255,255,255,.18); border: 2px solid rgba(255,255,255,.75); color: white; }
+  .btn-sky     { background: linear-gradient(135deg, var(--celeste), var(--azul)); color: white; }
+
+  /* ============================================================
+     ██████  SECCIÓN INICIO
+     Estructura: hero con fonoo.jpg de fondo completo.
+     Columna izq → título + botones.
+     Columna der → productios2.jpg + ungato.png (interactivo).
+  ============================================================ */
+  .hero {
+    position: relative; overflow: hidden; width: 100%;
+    min-height: clamp(560px, 82vh, 780px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+  /* fonoo.jpg — fondo real de inicio */
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center center;
+  }
+
+  /* Overlay degradado azul */
+  .hero::after {
+    content: ''; position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(
+      115deg,
+      rgba(8,123,206,.82)   0%,
+      rgba(0,174,239,.60)  38%,
+      rgba(101,200,240,.24) 72%,
+      rgba(240,250,255,.06) 100%
+    );
+    pointer-events: none;
+  }
+
+  /* Burbujas */
+  .bubble {
+    position: absolute; border-radius: 50%; z-index: 2;
+    background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.18);
+    animation: bFloat 6s ease-in-out infinite; pointer-events: none;
+  }
+  .bubble:nth-child(1){ width:70px;  height:70px;  top:8%;  left:4%;  animation-delay:0s;   }
+  .bubble:nth-child(2){ width:44px;  height:44px;  top:76%; left:3%;  animation-delay:1.5s; }
+  .bubble:nth-child(3){ width:92px;  height:92px;  top:14%; left:44%; animation-delay:.7s;  }
+  .bubble:nth-child(4){ width:32px;  height:32px;  top:83%; left:38%; animation-delay:2.2s; }
+  @keyframes bFloat {
+    0%,100%{ transform:translateY(0);     opacity:.5; }
+    50%    { transform:translateY(-18px); opacity:.9; }
+  }
+
+  /* Huellas + hojas decorativas */
+  .deco-paw, .deco-leaf {
+    position: absolute; z-index: 2; pointer-events: none; user-select: none;
+  }
+  .deco-paw  { font-size: clamp(14px,2vw,22px); opacity:.28; animation: pawSway 5s ease-in-out infinite; }
+  .deco-leaf { font-size: clamp(12px,1.6vw,20px); opacity:.32; animation: leafSpin 6s ease-in-out infinite; }
+  .deco-paw:nth-child(1) { top:9%;  left:8%;  animation-delay:0s;  }
+  .deco-paw:nth-child(2) { top:73%; left:5%;  animation-delay:1.8s;}
+  .deco-paw:nth-child(3) { top:42%; left:27%; animation-delay:3.4s;}
+  .deco-leaf:nth-child(1){ top:7%;  right:28%;animation-delay:0s;  }
+  .deco-leaf:nth-child(2){ top:56%; right:18%;animation-delay:2s;  }
+  .deco-leaf:nth-child(3){ top:84%; right:34%;animation-delay:4s;  }
+  @keyframes pawSway {
+    0%,100%{ transform:translateY(0) rotate(-10deg); }
+    50%    { transform:translateY(-12px) rotate(10deg); }
+  }
+  @keyframes leafSpin {
+    0%,100%{ transform:rotate(-15deg) scale(1);    }
+    50%    { transform:rotate(15deg)  scale(1.12); }
+  }
+
+  /* ── Columna izquierda: título + botones ── */
+  .hero-left {
+    position: relative; z-index: 3;
+    padding: clamp(36px,5vw,64px) clamp(24px,5vw,64px);
+    display: flex; flex-direction: column; justify-content: center; gap: 0;
+    color: white;
+    animation: fadeSlideUp .9s ease both;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 18px; border-radius: 32px;
+    background: rgba(255,255,255,.18); border: 1.5px solid rgba(255,255,255,.45);
+    backdrop-filter: blur(10px); font-size: 13px; font-weight: 800;
+    margin-bottom: 16px; width: fit-content; color: white;
+  }
+
+  /* ECOBOCADO — serif elegante de alto contraste, inspiración Didone/Bodoni */
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(48px, 8.2vw, 104px);
+    font-weight: 800; line-height: 1.02;
+    letter-spacing: .035em; text-transform: uppercase;
+    color: #073b63;
+    -webkit-text-stroke: 0;
+    text-shadow: 0 3px 0 rgba(255,255,255,.72), 0 8px 28px rgba(8,123,206,.28);
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .hero-title::after {
+    content: '✦'; display: block; width: max-content; margin: 8px 0 0 5px;
+    color: #e7f8ff; font-family: Georgia,serif; font-size: .22em;
+    letter-spacing: .5em; text-shadow: 0 1px 8px rgba(8,80,130,.45);
+  }
+  .chef-wrap { margin-top: 30px; align-self: flex-end; }
+
+  .hero-lema {
+    font-family: var(--font-b); font-size: clamp(14px,2vw,20px);
+    font-weight: 700; font-style: italic;
+    color: rgba(255,255,255,.97);
+    text-shadow: 0 2px 10px rgba(0,0,0,.35);
+    margin-bottom: 22px;
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+
+  .hero-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+  .hero-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 14px; border-radius: 24px;
+    background: rgba(255,255,255,.18); border: 1.5px solid rgba(255,255,255,.35);
+    backdrop-filter: blur(8px); font-size: 12px; font-weight: 800; color: white;
+  }
+  .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  /* ── Columna derecha: postres + gatito chef ── */
+  .hero-right {
+    position: relative; z-index: 3;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: flex-end;
+    padding: 20px clamp(10px,3vw,36px) 0;
+    gap: 10px;
+  }
+
+  /* Stage: postres al lado del gatito */
+  .hero-stage {
+    display: flex; align-items: flex-end; justify-content: center;
+    gap: clamp(6px,2vw,20px); width: 100%;
+  }
+
+  /* productios2.jpg — imagen real de postres */
+  .productos-img {
+    width: clamp(150px, 26vw, 340px);
+    height: auto; display: block; border-radius: var(--r);
+    box-shadow: 0 14px 44px rgba(8,123,206,.38);
+    animation: prodFloat 4s ease-in-out infinite;
+    flex-shrink: 0; object-fit: contain;
+  }
+  @keyframes prodFloat {
+    0%,100%{ transform: translateY(0) rotate(-.4deg); }
+    50%    { transform: translateY(-12px) rotate(.4deg); }
+  }
+
+  /* ── ungato.png — GATITO CHEF INTERACTIVO ── */
+  .chef-wrap {
+    position: relative; flex-shrink: 0;
+    cursor: pointer; user-select: none;
+    animation: gatoVida 3.2s ease-in-out infinite;
+  }
+  @keyframes gatoVida {
+    0%,100%{ transform: translateY(0)   rotate(-2deg) scale(1);    }
+    25%    { transform: translateY(-11px) rotate(2deg) scale(1.02); }
+    50%    { transform: translateY(-6px)  rotate(-1deg) scale(1.01);}
+    75%    { transform: translateY(-13px) rotate(1.5deg) scale(1.03);}
+  }
+  .chef-wrap:hover { animation-play-state: paused; transform: scale(1.07) !important; }
+  .chef-wrap:active { transform: scale(.96) !important; }
+
+  .chef-img {
+    width: clamp(130px, 20vw, 260px);
+    height: auto; display: block;
+    filter: drop-shadow(0 10px 28px rgba(8,123,206,.42));
+    /* Parpadeo simulado con brightness */
+    animation: gatoVida 3.2s ease-in-out infinite,
+               gatoBlink 5s step-end infinite;
+  }
+  @keyframes gatoBlink {
+    0%,90%,100%{ filter: drop-shadow(0 10px 28px rgba(8,123,206,.42)) brightness(1);   }
+    92%        { filter: drop-shadow(0 10px 28px rgba(8,123,206,.42)) brightness(.82); }
+    94%        { filter: drop-shadow(0 10px 28px rgba(8,123,206,.42)) brightness(1);   }
+    96%        { filter: drop-shadow(0 10px 28px rgba(8,123,206,.42)) brightness(.82); }
+  }
+
+  /* Anillo pulsante alrededor del gato */
+  .chef-ring {
+    position: absolute; inset: -14px; border-radius: 50%;
+    border: 3px solid rgba(101,200,240,.55);
+    animation: ringPulse 2.4s ease-out infinite; pointer-events: none;
+  }
+  @keyframes ringPulse {
+    0%  { transform:scale(1);    opacity:.8; }
+    100%{ transform:scale(1.4);  opacity:0;  }
+  }
+
+  /* Hint "¡Haz clic!" */
+  .chef-hint {
+    position: absolute; bottom: calc(100% + 10px); left: 50%;
+    transform: translateX(-50%);
+    background: var(--azul); color: white;
+    font-size: 11px; font-weight: 900;
+    padding: 5px 14px; border-radius: 20px; white-space: nowrap;
+    box-shadow: 0 4px 14px rgba(8,123,206,.4);
+    animation: hintBounce 2.2s ease-in-out infinite;
+    pointer-events: none; z-index: 10;
+  }
+  .chef-hint::after {
+    content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+    border: 5px solid transparent; border-top-color: var(--azul);
+  }
+  @keyframes hintBounce {
+    0%,100%{ transform: translateX(-50%) translateY(0); }
+    50%    { transform: translateX(-50%) translateY(-6px); }
+  }
+
+  /* Globo de diálogo */
+  .cat-bubble {
+    position: absolute;
+    bottom: calc(100% + 18px);
+    right: calc(100% + 16px);
+    background: white; color: var(--text);
+    border-radius: 22px 22px 6px 22px;
+    padding: 20px 24px; min-width: 260px; max-width: 330px;
+    box-shadow: 0 14px 40px rgba(8,123,206,.24);
+    border: 2.5px solid var(--pastel);
+    font-size: 14px; font-weight: 700; line-height: 1.65;
+    opacity: 0;
+    transform: scale(.55) translate(24px, 24px);
+    transform-origin: bottom right;
+    transition: opacity .45s cubic-bezier(.34,1.56,.64,1), transform .45s cubic-bezier(.34,1.56,.64,1);
+    pointer-events: none; z-index: 20;
+  }
+  .cat-bubble.show { opacity: 1; transform: scale(1) translate(0,0); }
+  .cat-bubble::after {
+    content: ''; position: absolute; right: -11px; bottom: 20px;
+    border: 9px solid transparent; border-left-color: white;
+  }
+  .cat-bubble .cb-emoji { font-size: 28px; display: block; margin-bottom: 7px; }
+  .cat-bubble .cb-title {
+    font-family: var(--font-t); font-size: 16px; font-weight: 900;
+    color: var(--azul); display: block; margin-bottom: 6px;
+  }
+  .cat-bubble .cb-msg { color: var(--text-m); font-size: 13px; font-weight: 700; }
+  /* Barra de audio */
+  .cb-audio-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 12px; padding: 7px 14px; border-radius: 20px;
+    background: var(--pastel); border: 2px solid var(--celeste);
+    color: var(--azul); font-size: 12px; font-weight: 900;
+    cursor: pointer; transition: background .2s;
+  }
+  .cb-audio-btn:hover { background: var(--celeste); color: white; }
+  /* Cursor typewriter */
+  .cb-typing::after { content:'|'; animation: blink .7s step-end infinite; }
+  @keyframes blink { 0%,100%{ opacity:1; } 50%{ opacity:0; } }
+
+  /* Chips eco */
+  .hero-eco { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; padding-bottom: 18px; }
+  .eco-chip-sm {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 6px 13px; border-radius: 20px;
+    background: rgba(255,255,255,.88); font-size: 11px; font-weight: 900;
+    color: var(--azul); border: 1.5px solid var(--pastel);
+    box-shadow: 0 2px 8px rgba(8,123,206,.14);
+  }
+
+  /* ============================================================
+     FLAVORS STRIP
+  ============================================================ */
+  .flavors-strip {
+    background: white; padding: 18px clamp(16px,4vw,56px);
+    display: flex; align-items: center; justify-content: center;
+    gap: 10px; flex-wrap: wrap; border-bottom: 2px solid var(--pastel);
+  }
+  .flavors-strip-label { font-family: var(--font-t); font-size: 15px; font-weight: 900; color: var(--azul); }
+  .flavor-chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 9px 20px; border-radius: 32px;
+    background: var(--pastel); color: var(--azul); font-weight: 900; font-size: 14px;
+    border: 2px solid var(--celeste); cursor: pointer; transition: background .2s, transform .2s; text-decoration: none;
+  }
+  .flavor-chip:hover { background: var(--celeste); color: white; transform: translateY(-2px); }
+
+  /* ============================================================
+     SECTION WRAPPER
+  ============================================================ */
+  .section { padding: 80px clamp(18px,5vw,72px); }
+  .section-alt  { background: var(--pastel); }
+  .section-dark { background: linear-gradient(135deg, var(--azul-dark), var(--azul), var(--cielo)); color: white; }
+
+  .section-header { text-align: center; margin-bottom: 48px; }
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 16px; border-radius: 24px;
+    background: var(--celeste); color: white;
+    font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: .8px; margin-bottom: 12px;
+  }
+  .section-dark .section-tag { background: rgba(255,255,255,.22); }
+  .section-title {
+    font-family: var(--font-t); font-size: clamp(28px,4.5vw,48px); font-weight: 900;
+    color: var(--azul); margin-bottom: 12px; line-height: 1.15;
+  }
+  .section-dark .section-title { color: white; }
+  .section-desc { max-width: 680px; margin: 0 auto; color: var(--text-m); font-size: 16px; font-weight: 700; }
+  .section-dark .section-desc { color: rgba(255,255,255,.88); }
+
+  /* ============================================================
+     TARJETAS TRANSLÚCIDAS (para leer sobre el fondo)
+  ============================================================ */
+  .section       { background: rgba(255,255,255,.72); backdrop-filter: blur(2px); }
+  .section-alt   { background: rgba(189,235,255,.55); backdrop-filter: blur(2px); }
+  .section-dark  { background: linear-gradient(135deg, rgba(5,90,153,.92), rgba(8,123,206,.88), rgba(0,174,239,.82)); }
+
+  /* ============================================================
+     PRODUCTOS — NUEVO DISEÑO
+  ============================================================ */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px,1fr));
+    gap: 28px; max-width: 1240px; margin: 0 auto;
+  }
+
+  /* Tarjeta producto mejorada */
+  .product-card {
+    background: rgba(255,255,255,.88);
+    border-radius: 24px; overflow: hidden;
+    box-shadow: 0 8px 32px rgba(8,123,206,.14);
+    border: 2px solid rgba(189,235,255,.8);
+    transition: transform .28s, box-shadow .28s;
+    display: flex; flex-direction: column;
+    backdrop-filter: blur(4px);
+  }
+  .product-card:hover { transform: translateY(-8px); box-shadow: 0 18px 48px rgba(8,123,206,.22); }
+
+  /* Foto grande */
+  .product-img-wrap {
+    position: relative; overflow: hidden;
+    height: 220px; flex-shrink: 0;
+  }
+  .product-img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .4s;
+    background: linear-gradient(135deg, var(--pastel), var(--celeste));
+  }
+  .product-card:hover .product-img { transform: scale(1.06); }
+
+  /* Badge de sabor sobre la foto */
+  .product-flavor-badge {
+    position: absolute; top: 12px; left: 12px;
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 14px; border-radius: 20px;
+    font-size: 12px; font-weight: 900;
+    text-transform: uppercase; letter-spacing: .5px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 8px rgba(0,0,0,.18);
+  }
+  .badge-banana    { background: rgba(255,249,196,.92); color: #e65100; }
+  .badge-apple     { background: rgba(241,248,233,.92); color: #33691e; }
+  .badge-blueberry { background: rgba(237,231,246,.92); color: #4a148c; }
+  .badge-strawberry{ background: rgba(252,228,236,.92); color: #b71c1c; }
+  .badge-peach     { background: rgba(255,243,224,.92); color: #bf360c; }
+
+  /* Precio badge sobre foto */
+  .product-price-badge {
+    position: absolute; top: 12px; right: 12px;
+    background: linear-gradient(135deg, var(--azul), var(--cielo));
+    color: white; font-family: var(--font-t); font-size: 13px; font-weight: 900;
+    padding: 5px 12px; border-radius: 20px;
+    box-shadow: 0 2px 10px rgba(8,123,206,.35);
+  }
+
+  /* Cuerpo tarjeta */
+  .product-body { padding: 20px; display: flex; flex-direction: column; flex: 1; gap: 10px; }
+
+  .product-name {
+    font-family: var(--font-t); font-size: 21px; font-weight: 900;
+    color: var(--azul); margin: 0;
+  }
+
+  /* Pregunta llamativa */
+  .product-question {
+    font-size: 13px; font-weight: 800; font-style: italic;
+    color: var(--cielo);
+    background: rgba(189,235,255,.35);
+    border-left: 3px solid var(--celeste);
+    padding: 7px 12px; border-radius: 0 var(--r-sm) var(--r-sm) 0;
+    margin: 0;
+  }
+
+  /* Descripción */
+  .product-desc {
+    font-size: 13px; color: var(--text-m); font-weight: 700; margin: 0; line-height: 1.6;
+  }
+
+  /* Selector de tamaño en tarjeta */
+  .product-size-row {
+    display: flex; gap: 6px; flex-wrap: wrap;
+  }
+  .size-btn {
+    flex: 1; min-width: 70px;
+    padding: 8px 6px; border-radius: 14px;
+    border: 2px solid var(--pastel); background: rgba(189,235,255,.35);
+    font-family: var(--font-b); font-size: 12px; font-weight: 900;
+    color: var(--azul); cursor: pointer;
+    transition: background .18s, border-color .18s, transform .15s;
+    text-align: center; line-height: 1.3;
+  }
+  .size-btn:hover { background: var(--pastel); border-color: var(--celeste); transform: translateY(-1px); }
+  .size-btn.selected {
+    background: linear-gradient(135deg, var(--azul), var(--cielo));
+    border-color: var(--azul); color: white;
+    box-shadow: 0 4px 12px rgba(8,123,206,.3);
+  }
+
+  /* Footer tarjeta */
+  .product-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1.5px solid rgba(189,235,255,.7); padding-top: 12px; margin-top: auto;
+  }
+  .product-price {
+    font-family: var(--font-t); font-size: 24px; font-weight: 900; color: var(--azul);
+  }
+  .product-price small { font-size: 12px; color: var(--text-lt); font-weight: 700; display: block; }
+  .add-btn {
+    padding: 10px 20px; border-radius: 24px;
+    background: linear-gradient(135deg, var(--celeste), var(--azul));
+    color: white; border: none; font-weight: 900; font-size: 13px; cursor: pointer;
+    display: flex; align-items: center; gap: 6px;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 4px 14px rgba(8,123,206,.28);
+  }
+  .add-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(8,123,206,.38); }
+
+  /* ── Personalizer mejorado ── */
+  .personalizer-card {
+    background: linear-gradient(135deg, rgba(8,123,206,.92), rgba(0,174,239,.88));
+    border: 2.5px solid rgba(255,255,255,.4); border-radius: 24px;
+    padding: 28px; color: white;
+    box-shadow: 0 10px 36px rgba(8,123,206,.28);
+    backdrop-filter: blur(4px);
+    grid-column: span 1;
+  }
+  .personalizer-card h3 {
+    font-family: var(--font-t); font-size: 22px; font-weight: 900;
+    margin-bottom: 6px; color: white;
+  }
+  .personalizer-card p { font-size: 13px; color: rgba(255,255,255,.88); font-weight: 700; margin-bottom: 18px; }
+  .pers-label {
+    display: flex; align-items: center; gap: 7px;
+    font-size: 13px; font-weight: 900; color: rgba(255,255,255,.95); margin-bottom: 6px;
+  }
+  .pers-select {
+    width: 100%; padding: 11px 14px; border-radius: var(--r-sm);
+    border: 2px solid rgba(255,255,255,.4); background: rgba(255,255,255,.18);
+    color: white; font-size: 14px; font-weight: 700; outline: none; margin-bottom: 14px;
+    transition: border-color .2s; cursor: pointer;
+  }
+  .pers-select:focus { border-color: white; }
+  .pers-select option { background: var(--azul); color: white; }
+
+  /* Total en personalizer */
+  .pers-total {
+    text-align: center; margin: 14px 0 10px;
+    font-family: var(--font-t); font-size: 32px; font-weight: 900; color: white;
+  }
+  .pers-total small { font-size: 13px; font-weight: 700; opacity: .85; display: block; margin-bottom: 2px; }
+
+  /* ============================================================
+     SECCIÓN TOPPINGS
+  ============================================================ */
+  .toppings-section {
+    max-width: 1000px; margin: 32px auto 0;
+    background: rgba(255,255,255,.88);
+    border-radius: 24px; overflow: hidden;
+    box-shadow: 0 8px 32px rgba(8,123,206,.14);
+    border: 2px solid rgba(189,235,255,.8);
+    backdrop-filter: blur(4px);
+  }
+
+  /* Botón para abrir/cerrar toppings */
+  .toppings-toggle {
+    width: 100%; padding: 20px 28px;
+    background: linear-gradient(135deg, var(--azul), var(--cielo));
+    border: none; cursor: pointer; color: white;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    transition: filter .2s;
+  }
+  .toppings-toggle:hover { filter: brightness(1.08); }
+  .toppings-toggle-left { display: flex; align-items: center; gap: 14px; }
+  .toppings-toggle-emoji { font-size: 32px; }
+  .toppings-toggle-text strong {
+    display: block; font-family: var(--font-t); font-size: 20px; font-weight: 900; color: white;
+  }
+  .toppings-toggle-text span { font-size: 13px; color: rgba(255,255,255,.88); font-weight: 700; }
+  .toppings-arrow {
+    font-size: 22px; transition: transform .35s cubic-bezier(.34,1.56,.64,1);
+    flex-shrink: 0;
+  }
+  .toppings-arrow.open { transform: rotate(180deg); }
+
+  /* Panel de toppings (desplegable) */
+  .toppings-panel {
+    max-height: 0; overflow: hidden;
+    transition: max-height .45s ease, padding .3s ease;
+    padding: 0 28px;
+  }
+  .toppings-panel.open { max-height: 900px; padding: 24px 28px; }
+
+  .toppings-panel-title {
+    font-family: var(--font-t); font-size: 16px; font-weight: 900;
+    color: var(--azul); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  /* Grid de toppings */
+  .toppings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px,1fr));
+    gap: 12px;
+  }
+  .topping-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 11px 14px; border-radius: var(--r-sm);
+    border: 2px solid var(--pastel); background: rgba(240,250,255,.8);
+    cursor: pointer; transition: border-color .18s, background .18s, transform .15s;
+    user-select: none;
+  }
+  .topping-item:hover { border-color: var(--celeste); background: rgba(189,235,255,.5); transform: translateY(-1px); }
+  .topping-item.selected {
+    border-color: var(--azul); background: rgba(8,123,206,.1);
+    box-shadow: 0 3px 10px rgba(8,123,206,.18);
+  }
+  .topping-check {
+    width: 22px; height: 22px; border-radius: 6px;
+    border: 2.5px solid var(--celeste); background: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; flex-shrink: 0; transition: background .18s, border-color .18s;
+  }
+  .topping-item.selected .topping-check {
+    background: var(--azul); border-color: var(--azul); color: white;
+  }
+  .topping-emoji { font-size: 22px; flex-shrink: 0; }
+  .topping-info  { flex: 1; min-width: 0; }
+  .topping-name  { font-size: 13px; font-weight: 900; color: var(--text); display: block; }
+  .topping-price { font-size: 12px; font-weight: 800; color: var(--azul); display: block; }
+
+  /* Resumen de toppings */
+  .toppings-summary {
+    margin-top: 20px; padding: 16px 20px;
+    background: linear-gradient(135deg, rgba(8,123,206,.08), rgba(0,174,239,.06));
+    border-radius: var(--r-sm); border: 2px solid var(--pastel);
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+  .toppings-total-label { font-size: 14px; font-weight: 900; color: var(--text-m); }
+  .toppings-total-price {
+    font-family: var(--font-t); font-size: 28px; font-weight: 900; color: var(--azul);
+  }
+  .toppings-add-btn {
+    padding: 12px 24px; border-radius: 24px;
+    background: linear-gradient(135deg, var(--azul), var(--cielo));
+    color: white; border: none; font-weight: 900; font-size: 14px; cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+    box-shadow: 0 6px 18px rgba(8,123,206,.32);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .toppings-add-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(8,123,206,.4); }
+
+  /* ============================================================
+     TAMAÑOS
+  ============================================================ */
+  /* ── Clases de tamaño mantenidas solo para compatibilidad interna ── */
+  .size-tag { padding:5px 12px; border-radius:16px; border:2px solid var(--celeste); background:var(--pastel); font-size:12px; font-weight:900; color:var(--azul); }
+
+  /* ============================================================
+     RESEÑAS Y COMENTARIOS
+  ============================================================ */
+  .reviews-section {
+    max-width: 900px; margin: 0 auto;
+    padding: 60px clamp(16px,4vw,40px);
+  }
+  .reviews-header { text-align:center; margin-bottom: 36px; }
+  .reviews-stars-avg {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    margin-bottom: 8px;
+  }
+  .stars-big { font-size: 32px; letter-spacing: 3px; }
+  .avg-num {
+    font-family: var(--font-t); font-size: 44px; font-weight: 900; color: var(--azul);
+    line-height: 1;
+  }
+  .avg-label { font-size: 13px; font-weight: 700; color: var(--text-lt); }
+  .reviews-count { font-size: 13px; color: var(--text-lt); font-weight: 700; }
+
+  /* Formulario reseña */
+  .review-form-card {
+    background: rgba(255,255,255,.92); border-radius: 24px;
+    border: 2px solid rgba(189,235,255,.8);
+    padding: 28px; box-shadow: var(--shadow-sm);
+    backdrop-filter: blur(4px); margin-bottom: 32px;
+  }
+  .review-form-card h3 {
+    font-family: var(--font-t); font-size: 20px; font-weight: 900;
+    color: var(--azul); margin-bottom: 6px;
+  }
+  .review-form-card p { font-size: 13px; color: var(--text-lt); font-weight: 700; margin-bottom: 20px; }
+
+  /* Selector de estrellas interactivo */
+  .star-selector { display: flex; gap: 6px; margin-bottom: 20px; flex-wrap: wrap; }
+  .star-selector-label { font-size: 13px; font-weight: 900; color: var(--azul); margin-bottom: 8px; display: block; }
+  .star-btn {
+    font-size: 30px; background: none; border: none; cursor: pointer; padding: 2px;
+    transition: transform .15s; line-height: 1; opacity: .35;
+  }
+  .star-btn.active, .star-btn:hover { opacity: 1; transform: scale(1.18); }
+
+  /* Rating por categoría */
+  .review-cats { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 18px; }
+  .review-cat-label { font-size: 11px; font-weight: 900; color: var(--text-m); text-align: center; display: block; margin-bottom: 4px; }
+  .cat-stars { display: flex; justify-content: center; gap: 2px; }
+  .cat-star-btn { font-size: 18px; background: none; border: none; cursor: pointer; opacity: .3; transition: opacity .15s, transform .15s; }
+  .cat-star-btn.active { opacity: 1; }
+  .cat-star-btn:hover  { opacity: .8; transform: scale(1.1); }
+
+  .review-name-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+  .review-input, .review-textarea {
+    width: 100%; padding: 11px 14px;
+    border: 2px solid var(--pastel); border-radius: var(--r-sm);
+    background: rgba(240,250,255,.8); color: var(--text);
+    font-family: var(--font-b); font-size: 14px; font-weight: 700;
+    outline: none; transition: border-color .2s;
+  }
+  .review-input:focus, .review-textarea:focus { border-color: var(--cielo); }
+  .review-textarea { min-height: 100px; resize: vertical; margin-bottom: 14px; }
+  .review-submit-btn {
+    width: 100%; padding: 13px; border-radius: 24px;
+    background: linear-gradient(135deg, var(--azul), var(--cielo));
+    color: white; border: none; font-family: var(--font-b);
+    font-weight: 900; font-size: 15px; cursor: pointer;
+    box-shadow: 0 6px 18px rgba(8,123,206,.3);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .review-submit-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(8,123,206,.38); }
+
+  /* Lista de reseñas publicadas */
+  .reviews-list { display: flex; flex-direction: column; gap: 16px; }
+  .review-card {
+    background: rgba(255,255,255,.88); border-radius: 20px;
+    border: 2px solid rgba(189,235,255,.7);
+    padding: 20px 22px; box-shadow: var(--shadow-sm);
+    animation: fadeSlideUp .4s ease both;
+    backdrop-filter: blur(4px);
+  }
+  .review-card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .review-author { display: flex; align-items: center; gap: 10px; }
+  .review-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--azul), var(--cielo));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; color: white; flex-shrink: 0;
+    font-family: var(--font-t); font-weight: 900;
+  }
+  .review-name-info strong { display: block; font-family: var(--font-t); font-size: 15px; font-weight: 900; color: var(--azul); }
+  .review-name-info span  { font-size: 11px; color: var(--text-lt); font-weight: 700; }
+  .review-rating { font-size: 18px; letter-spacing: 2px; }
+  .review-text { font-size: 14px; color: var(--text-m); font-weight: 700; line-height: 1.6; margin-bottom: 10px; }
+  .review-cats-display { display: flex; gap: 10px; flex-wrap: wrap; }
+  .review-cat-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 10px; border-radius: 14px;
+    background: rgba(189,235,255,.5); border: 1.5px solid var(--pastel);
+    font-size: 11px; font-weight: 900; color: var(--azul);
+  }
+  .reviews-empty {
+    text-align: center; padding: 32px; color: var(--text-lt);
+    font-size: 15px; font-weight: 700;
+  }
+  .reviews-empty .empty-emoji { font-size: 48px; display: block; margin-bottom: 10px; }
+
+  /* ============================================================
+     CARRITO FLOTANTE MEJORADO
+  ============================================================ */
+  /* Badge en header — más visible */
+  .cart-badge {
+    position: absolute; top: -5px; right: -5px;
+    min-width: 20px; height: 20px; border-radius: 10px;
+    background: linear-gradient(135deg, #e53935, #ff5722);
+    color: white; font-size: 11px; font-weight: 900;
+    display: none; align-items: center; justify-content: center;
+    padding: 0 4px;
+    box-shadow: 0 2px 8px rgba(229,57,53,.5);
+    animation: badgePop .3s cubic-bezier(.34,1.56,.64,1) both;
+  }
+  @keyframes badgePop { from{transform:scale(0)} to{transform:scale(1)} }
+
+  /* Botón carrito flotante en esquina derecha */
+  .cart-fab {
+    position: fixed; bottom: 24px; right: 80px; z-index: 95;
+    width: 58px; height: 58px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--azul), var(--cielo));
+    color: white; border: none; font-size: 24px; cursor: pointer;
+    box-shadow: 0 6px 24px rgba(8,123,206,.4);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform .2s, box-shadow .2s;
+    text-decoration: none;
+  }
+  .cart-fab:hover { transform: scale(1.1); box-shadow: 0 10px 32px rgba(8,123,206,.5); }
+  .cart-fab-badge {
+    position: absolute; top: -4px; right: -4px;
+    min-width: 22px; height: 22px; border-radius: 11px;
+    background: #e53935; color: white;
+    font-size: 11px; font-weight: 900;
+    display: none; align-items: center; justify-content: center;
+    padding: 0 4px;
+    box-shadow: 0 2px 8px rgba(229,57,53,.5);
+  }
+
+  /* Toast de carrito — mejorado y llamativo */
+  .cart-toast {
+    position: fixed; top: 90px; right: 24px; z-index: 998;
+    background: white; border-radius: 20px;
+    padding: 16px 20px; max-width: 320px;
+    box-shadow: 0 12px 40px rgba(8,123,206,.22);
+    border: 2.5px solid var(--pastel);
+    display: flex; align-items: center; gap: 14px;
+    transform: translateX(140%);
+    transition: transform .45s cubic-bezier(.34,1.56,.64,1);
+  }
+  .cart-toast.show { transform: translateX(0); }
+  .ct-emoji { font-size: 36px; flex-shrink: 0; }
+  .ct-body strong {
+    display: block; font-family: var(--font-t); font-size: 15px; font-weight: 900;
+    color: var(--azul); margin-bottom: 3px;
+  }
+  .ct-body span { font-size: 13px; color: var(--text-m); font-weight: 700; }
+
+  /* Panel lateral del carrito */
+  .cart-panel-overlay {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(8,40,80,.45); backdrop-filter: blur(4px);
+    opacity: 0; pointer-events: none; transition: opacity .3s;
+  }
+  .cart-panel-overlay.open { opacity: 1; pointer-events: auto; }
+  .cart-panel {
+    position: fixed; top: 0; right: 0; bottom: 0; z-index: 201;
+    width: min(420px, 100vw);
+    background: var(--hielo);
+    box-shadow: -8px 0 40px rgba(8,123,206,.18);
+    display: flex; flex-direction: column;
+    transform: translateX(100%);
+    transition: transform .4s cubic-bezier(.4,0,.2,1);
+  }
+  .cart-panel.open { transform: translateX(0); }
+
+  .cart-panel-header {
+    padding: 20px 22px 16px;
+    background: linear-gradient(135deg, var(--azul), var(--cielo));
+    color: white; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    flex-shrink: 0;
+  }
+  .cart-panel-header h2 {
+    font-family: var(--font-t); font-size: 20px; font-weight: 900; margin: 0;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .cart-close-btn {
+    background: rgba(255,255,255,.2); border: none; color: white;
+    width: 36px; height: 36px; border-radius: 50%; font-size: 20px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: background .2s; flex-shrink: 0;
+  }
+  .cart-close-btn:hover { background: rgba(255,255,255,.35); }
+
+  .cart-items-list { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .cart-item {
+    background: rgba(255,255,255,.92); border-radius: 16px;
+    border: 2px solid rgba(189,235,255,.7);
+    padding: 14px; display: flex; gap: 12px; align-items: flex-start;
+    box-shadow: var(--shadow-sm);
+  }
+  .cart-item-emoji { font-size: 36px; flex-shrink: 0; line-height: 1; }
+  .cart-item-info  { flex: 1; min-width: 0; }
+  .cart-item-name  { font-family: var(--font-t); font-size: 14px; font-weight: 900; color: var(--azul); display: block; margin-bottom: 2px; }
+  .cart-item-detail{ font-size: 12px; color: var(--text-lt); font-weight: 700; display: block; margin-bottom: 8px; }
+  .cart-item-controls { display: flex; align-items: center; gap: 8px; }
+  .qty-btn {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: var(--pastel); border: 2px solid var(--celeste);
+    color: var(--azul); font-size: 16px; font-weight: 900;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: background .15s;
+  }
+  .qty-btn:hover { background: var(--celeste); color: white; }
+  .qty-num { font-family: var(--font-t); font-size: 16px; font-weight: 900; color: var(--text); min-width: 22px; text-align: center; }
+  .cart-item-price { font-family: var(--font-t); font-size: 16px; font-weight: 900; color: var(--azul); flex-shrink: 0; }
+  .cart-item-delete {
+    background: none; border: none; color: #e53935; font-size: 18px;
+    cursor: pointer; padding: 2px; transition: transform .15s; flex-shrink: 0;
+  }
+  .cart-item-delete:hover { transform: scale(1.2); }
+
+  .cart-empty-msg { text-align: center; padding: 48px 20px; color: var(--text-lt); }
+  .cart-empty-msg .ce-emoji { font-size: 56px; display: block; margin-bottom: 12px; }
+  .cart-empty-msg p { font-size: 15px; font-weight: 700; }
+
+  .cart-panel-footer {
+    padding: 16px 22px 24px; border-top: 2px solid rgba(189,235,255,.7);
+    flex-shrink: 0; background: rgba(255,255,255,.8); backdrop-filter: blur(4px);
+  }
+  .cart-total-row {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 14px;
+  }
+  .cart-total-label { font-size: 14px; font-weight: 900; color: var(--text-m); }
+  .cart-total-price { font-family: var(--font-t); font-size: 32px; font-weight: 900; color: var(--azul); }
+  .cart-whatsapp-btn {
+    width: 100%; padding: 14px; border-radius: 24px;
+    background: #25D366; color: white; border: none;
+    font-family: var(--font-b); font-weight: 900; font-size: 16px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    box-shadow: 0 6px 20px rgba(37,211,102,.35);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .cart-whatsapp-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(37,211,102,.4); }
+  .cart-clear-btn {
+    width: 100%; margin-top: 8px; padding: 10px; border-radius: 20px;
+    background: none; border: 2px solid rgba(229,57,53,.4);
+    color: #e53935; font-weight: 800; font-size: 13px; cursor: pointer;
+    transition: background .2s;
+  }
+  .cart-clear-btn:hover { background: rgba(229,57,53,.06); }
+
+  /* ============================================================
+     ECO
+  ============================================================ */
+  .eco-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:24px; max-width:1100px; margin:0 auto; }
+  .eco-card { background:rgba(255,255,255,.18); border:2px solid rgba(255,255,255,.3); border-radius:var(--r); padding:28px 22px; text-align:center; transition:background .2s; }
+  .eco-card:hover { background:rgba(255,255,255,.26); }
+  .eco-icon { font-size:42px; margin-bottom:14px; }
+  .eco-card h4 { font-family:var(--font-t); font-size:18px; font-weight:900; margin-bottom:8px; color:white; }
+  .eco-card p { font-size:14px; color:rgba(255,255,255,.88); font-weight:700; line-height:1.6; }
+
+  /* ── ECO-EXP rediseñado ── */
+  .eco-exp-wrap { max-width: 1100px; margin: 0 auto; }
+
+  /* Hero strip diferenciador */
+  .eco-hero-strip {
+    background: linear-gradient(135deg, rgba(255,255,255,.92), rgba(189,235,255,.7));
+    border-radius: 28px; padding: 36px 40px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
+    border: 2px solid rgba(189,235,255,.8);
+    box-shadow: var(--shadow); margin-bottom: 36px;
+    backdrop-filter: blur(4px);
+  }
+  .eco-hero-text h3 {
+    font-family: var(--font-t); font-size: clamp(26px,4vw,40px); font-weight: 900;
+    color: var(--azul); line-height: 1.1; margin-bottom: 14px;
+  }
+  .eco-hero-text h3 span { color: var(--cielo); }
+  .eco-hero-text p {
+    font-size: 15px; color: var(--text-m); font-weight: 700; line-height: 1.75; margin-bottom: 16px;
+  }
+  .eco-diferencial-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .eco-dif-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 14px; border-radius: 20px;
+    background: linear-gradient(135deg, var(--azul), var(--cielo));
+    color: white; font-size: 12px; font-weight: 900;
+  }
+  .eco-hero-visual {
+    display: flex; flex-direction: column; gap: 14px; align-items: center;
+  }
+  .eco-product-showcase {
+    background: linear-gradient(135deg, rgba(8,123,206,.08), rgba(0,174,239,.06));
+    border-radius: 20px; padding: 20px;
+    border: 2px solid rgba(189,235,255,.7);
+    text-align: center; width: 100%;
+  }
+  .eco-product-showcase img {
+    width: 100%; height: 160px; object-fit: cover;
+    border-radius: 14px; margin-bottom: 10px;
+  }
+  .eco-product-showcase-label {
+    font-family: var(--font-t); font-size: 14px; font-weight: 900; color: var(--azul);
+  }
+
+  /* Las 3 características únicas */
+  .eco-features-trio {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-bottom: 32px;
+  }
+  .eco-feat-card {
+    background: rgba(255,255,255,.88); border-radius: 22px;
+    padding: 28px 20px; text-align: center;
+    border: 2px solid rgba(189,235,255,.7);
+    box-shadow: var(--shadow-sm); backdrop-filter: blur(4px);
+    transition: transform .25s, box-shadow .25s;
+  }
+  .eco-feat-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+  .eco-feat-icon { font-size: 50px; margin-bottom: 14px; display: block; }
+  .eco-feat-title {
+    font-family: var(--font-t); font-size: 18px; font-weight: 900;
+    color: var(--azul); margin-bottom: 8px;
+  }
+  .eco-feat-title span { color: var(--cielo); display: block; font-size: 14px; font-weight: 700; margin-top: 2px; }
+  .eco-feat-desc { font-size: 13px; color: var(--text-m); font-weight: 700; line-height: 1.6; margin-bottom: 14px; }
+  .eco-feat-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 14px; border-radius: 20px;
+    background: var(--pastel); border: 2px solid var(--celeste);
+    font-size: 11px; font-weight: 900; color: var(--azul);
+  }
+
+  /* Proceso paso a paso */
+  .eco-process { margin-bottom: 28px; }
+  .eco-process-title {
+    font-family: var(--font-t); font-size: 22px; font-weight: 900;
+    color: var(--azul); text-align: center; margin-bottom: 20px;
+  }
+  .eco-steps {
+    display: grid; grid-template-columns: repeat(4,1fr); gap: 14px;
+  }
+  .eco-step {
+    text-align: center; position: relative;
+    background: rgba(255,255,255,.88); border-radius: 18px;
+    padding: 20px 14px; border: 2px solid rgba(189,235,255,.6);
+    backdrop-filter: blur(4px);
+  }
+  .eco-step-num {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--azul), var(--cielo));
+    color: white; font-family: var(--font-t); font-size: 16px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 10px;
+  }
+  .eco-step-icon  { font-size: 28px; margin-bottom: 8px; }
+  .eco-step-text  { font-size: 12px; font-weight: 800; color: var(--text-m); line-height: 1.5; }
+
+  /* Compromiso eco */
+  .eco-commit-strip {
+    background: linear-gradient(135deg, rgba(8,123,206,.92), rgba(0,174,239,.88));
+    border-radius: 22px; padding: 28px 32px;
+    display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+    color: white;
+  }
+  .eco-commit-icon { font-size: 52px; flex-shrink: 0; }
+  .eco-commit-text h4 { font-family: var(--font-t); font-size: 20px; font-weight: 900; margin-bottom: 6px; }
+  .eco-commit-text p  { font-size: 14px; color: rgba(255,255,255,.88); font-weight: 700; line-height: 1.6; margin: 0; }
+  .eco-commit-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .eco-cc { display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 16px; background: rgba(255,255,255,.18); border: 1.5px solid rgba(255,255,255,.35); font-size: 11px; font-weight: 900; color: white; }
+
+  /* ============================================================
+     NOSOTROS
+  ============================================================ */
+  .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; max-width:1100px; margin:0 auto; }
+  .about-img-wrap { position:relative; }
+  .about-img { width:100%; height:420px; object-fit:cover; border-radius:var(--r); box-shadow:var(--shadow); background:linear-gradient(135deg,var(--pastel),var(--celeste)); }
+  .about-cat-float { position:absolute; bottom:-20px; right:-20px; font-size:70px; animation:gatoVida 3.5s ease-in-out infinite; filter:drop-shadow(0 4px 10px rgba(0,0,0,.15)); }
+  .about-pill { position:absolute; top:20px; left:-16px; background:white; border-radius:14px; padding:10px 16px; box-shadow:var(--shadow-sm); font-size:13px; font-weight:900; color:var(--azul); display:flex; align-items:center; gap:7px; }
+  .about-text h3 { font-family:var(--font-t); font-size:32px; font-weight:900; color:var(--azul); margin-bottom:16px; }
+  .about-text p  { color:var(--text-m); font-size:16px; font-weight:700; margin-bottom:14px; line-height:1.75; }
+  .about-facts   { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:24px; }
+  .fact-card { background:var(--pastel); border-radius:var(--r-sm); padding:16px; text-align:center; border:2px solid var(--celeste); }
+  .fact-card .fact-emoji { font-size:28px; margin-bottom:6px; }
+  .fact-card strong { display:block; color:var(--azul); font-size:15px; font-weight:900; }
+  .fact-card span   { font-size:12px; color:var(--text-lt); font-weight:700; }
+
+  /* ============================================================
+     GALERÍA
+  ============================================================ */
+  .gallery-intro { max-width:850px; margin:0 auto 24px; text-align:center; color:var(--text-m); font-weight:700; }
+  .gallery-filters { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin:0 auto 28px; }
+  .gallery-filter { border:2px solid var(--pastel); background:#fff; color:var(--azul); padding:10px 18px; border-radius:30px; font-weight:900; cursor:pointer; box-shadow:var(--shadow-sm); transition:.2s; }
+  .gallery-filter:hover,.gallery-filter.active { color:#fff; background:linear-gradient(135deg,var(--azul),var(--cielo)); border-color:transparent; transform:translateY(-2px); }
+  .gallery-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); grid-auto-rows:210px; gap:16px; max-width:1200px; margin:0 auto; }
+  .g-item { border-radius:var(--r); overflow:hidden; position:relative; background:var(--pastel); box-shadow:var(--shadow-sm); border:3px solid rgba(255,255,255,.9); min-height:180px; }
+  .g-item[hidden] { display:none !important; }
+  .g-item:nth-child(1){ grid-column:span 2; grid-row:span 2; }
+  .g-item img { width:100%; height:100%; object-fit:cover; transition:transform .45s; min-height:180px; }
+  .g-item:hover img { transform:scale(1.07); }
+  .g-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(5,65,112,.82),rgba(8,123,206,0) 65%); opacity:0; transition:opacity .3s; display:flex; align-items:flex-end; padding:18px; color:white; font-weight:900; font-size:15px; }
+  .g-item:hover .g-overlay,.g-item:focus-within .g-overlay { opacity:1; }
+  .gallery-more-wrap { text-align:center; margin:30px 0 10px; }
+  .gallery-extra { display:none; max-width:1200px; margin:34px auto 0; }
+  .gallery-extra.open { display:block; animation:fadeSlideUp .45s ease both; }
+  .gallery-extra-title { font:900 clamp(24px,4vw,34px)/1.2 var(--font-t); text-align:center; color:var(--azul); margin:12px 0 22px; }
+  .gallery-feature-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+  .gallery-feature { background:#fff; border:2px solid var(--pastel); border-radius:var(--r); overflow:hidden; box-shadow:var(--shadow-sm); }
+  .gallery-feature img { width:100%; height:250px; object-fit:cover; }
+  .gallery-feature figcaption { padding:12px 16px; color:var(--azul); font-weight:900; }
+  .gallery-cat-note { text-align:center; color:var(--text-lt); font-weight:800; margin:18px 0 0; }
+  @media(max-width:800px){ .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:190px;} .g-item:nth-child(1){grid-column:span 2;grid-row:span 1;} }
+  @media(max-width:520px){ .gallery-grid{gap:10px;grid-auto-rows:155px;} .gallery-feature-grid{grid-template-columns:1fr;} .gallery-feature img{height:220px;} .gallery-filter{padding:9px 13px;font-size:12px;} }
+
+  /* ============================================================
+     PROMOCIONES FESTIVAS ECOBOCADO — tarjetas configurables
+  ============================================================ */
+  .promos-festive { position:relative; isolation:isolate; overflow:hidden; max-width:1240px; margin:0 auto; padding:clamp(22px,4vw,48px); border-radius:32px; background:radial-gradient(circle at 12% 8%,rgba(255,255,255,.95),transparent 25%),linear-gradient(145deg,#eaf9ff 0%,#c9edff 42%,#effaff 100%); border:2px solid rgba(255,255,255,.95); box-shadow:0 20px 55px rgba(8,123,206,.16); }
+  .promos-festive::before,.promos-festive::after { content:'✦  ✧  ✦  ✧  ✦'; position:absolute; z-index:-1; color:rgba(8,123,206,.17); font-size:clamp(30px,5vw,64px); letter-spacing:18px; white-space:nowrap; pointer-events:none; }
+  .promos-festive::before { top:18px; right:-28px; transform:rotate(12deg); }
+  .promos-festive::after { bottom:24px; left:-22px; transform:rotate(-12deg); }
+  .promo-sparkle-line { text-align:center; color:#1686c5; font-size:18px; letter-spacing:9px; margin:0 0 10px; }
+  .promo-intro { max-width:760px; margin:0 auto 28px; text-align:center; color:#326d91; font-weight:750; line-height:1.7; }
+  .promo-countdown { position:relative; max-width:850px; margin:0 auto 34px; padding:clamp(22px,4vw,34px); border-radius:26px; text-align:center; color:#fff; background:linear-gradient(120deg,#075b9d,#078bd0 55%,#63c9f2); box-shadow:0 14px 34px rgba(4,91,157,.26); border:2px solid rgba(255,255,255,.8); }
+  .promo-countdown::before { content:'🐾'; position:absolute; left:18px; top:12px; font-size:30px; opacity:.8; transform:rotate(-18deg); }
+  .promo-countdown::after { content:'✧'; position:absolute; right:22px; top:8px; font-size:38px; color:#dff7ff; }
+  .promo-countdown-label { display:block; font:900 clamp(27px,5vw,48px)/1.05 var(--font-t); letter-spacing:1px; text-shadow:0 3px 0 rgba(0,53,103,.2); margin-bottom:16px; }
+  .promo-timer { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; }
+  .promo-time-unit { min-width:76px; padding:10px 12px; border-radius:16px; background:rgba(255,255,255,.17); border:1px solid rgba(255,255,255,.4); backdrop-filter:blur(6px); }
+  .promo-time-unit strong { display:block; font:900 clamp(25px,4vw,38px)/1 var(--font-t); color:#fff; font-variant-numeric:tabular-nums; }
+  .promo-time-unit span { display:block; margin-top:6px; color:#e3f7ff; font-size:10px; font-weight:900; letter-spacing:1px; text-transform:uppercase; }
+  .promo-countdown-note { margin:14px 0 0; font-size:12px; font-weight:750; color:#e3f7ff; }
+  .promos-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; max-width:1120px; margin:0 auto; }
+  .promo-card { --promo-accent:#078bd0; background:rgba(255,255,255,.96); border-radius:26px; overflow:hidden; box-shadow:0 12px 28px rgba(8,91,145,.13); border:2px solid rgba(255,255,255,.95); position:relative; transition:transform .25s,box-shadow .25s; }
+  .promo-card:hover { transform:translateY(-7px); box-shadow:0 18px 38px rgba(8,91,145,.2); }
+  .promo-card.christmas { --promo-accent:#087fbd; }
+  .promo-card.newyear { --promo-accent:#6558bd; }
+  .promo-card.january { --promo-accent:#168bbd; }
+  .promo-card.december { --promo-accent:#3478c5; }
+  .promo-photo { height:210px; position:relative; overflow:hidden; background:linear-gradient(135deg,#dff6ff,#a9def8); }
+  .promo-photo img { width:100%; height:100%; display:block; object-fit:cover; transition:transform .5s; }
+  .promo-card:hover .promo-photo img { transform:scale(1.055); }
+  .promo-photo::after { content:''; position:absolute; inset:35% 0 0; background:linear-gradient(transparent,rgba(3,49,91,.4)); pointer-events:none; }
+  .promo-ribbon { position:absolute; z-index:2; top:15px; right:14px; color:white; background:linear-gradient(120deg,var(--promo-accent),#63c9f2); font-size:11px; font-weight:950; padding:8px 14px; border-radius:20px; box-shadow:0 5px 14px rgba(0,70,120,.2); letter-spacing:.5px; }
+  .promo-body { padding:23px 25px 26px; }
+  .promo-icon { font-size:34px; margin-bottom:8px; }
+  .promo-title { font:900 clamp(19px,2.5vw,25px)/1.2 var(--font-t); color:var(--azul); margin:0 0 10px; }
+  .promo-desc { font-size:13px; color:#54768d; font-weight:700; line-height:1.65; margin:0 0 14px; }
+  .promo-details { padding:12px 14px; border-radius:14px; background:#eff9ff; border:1px dashed #9bd8f4; color:#386a89; font-size:12px; font-weight:750; line-height:1.65; margin:0 0 14px; }
+  .promo-price { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 14px; border-radius:14px; background:linear-gradient(100deg,#e9f8ff,#f6fcff); margin-bottom:14px; }
+  .promo-price span { color:#5b829a; font-size:11px; font-weight:900; text-transform:uppercase; letter-spacing:.5px; }
+  .promo-price strong { color:var(--promo-accent); font:900 18px/1.1 var(--font-t); text-align:right; }
+  .promo-valid { font-size:11px; color:#6e8da2; font-weight:750; margin:0 0 16px; }
+  .promo-card .btn { background:linear-gradient(120deg,var(--promo-accent),#53bde9); color:white; border:0; box-shadow:0 7px 16px rgba(8,123,206,.18); }
+  .promo-cat-stamp { position:absolute; left:14px; top:14px; z-index:2; width:42px; height:42px; display:grid; place-items:center; border-radius:50%; background:rgba(255,255,255,.92); font-size:23px; box-shadow:0 4px 14px rgba(0,50,90,.12); }
+  .promo-config-note { text-align:center; color:#527c96; font-size:12px; font-weight:750; margin:24px auto 0; max-width:760px; line-height:1.65; }
+  @media(max-width:720px){ .promos-grid{grid-template-columns:1fr;gap:18px;} .promo-photo{height:190px;} .promo-body{padding:20px;} .promo-countdown{margin-bottom:24px;} }
+  @media(max-width:380px){ .promo-time-unit{min-width:62px;padding:9px 8px;} .promo-time-unit span{font-size:9px;} }
+
+  /* ============================================================
+     CONTACTO
+  ============================================================ */
+  .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:32px; max-width:1000px; margin:0 auto; }
+  .contact-card { background:white; border-radius:var(--r); padding:32px; box-shadow:var(--shadow-sm); border:2px solid var(--pastel); }
+  .contact-card h3 { font-family:var(--font-t); font-size:22px; font-weight:900; color:var(--azul); margin-bottom:20px; display:flex; align-items:center; gap:10px; }
+  .contact-line { display:flex; align-items:center; gap:12px; padding:12px; border-radius:var(--r-sm); background:var(--hielo); margin-bottom:10px; font-size:14px; font-weight:800; color:var(--text); border:1.5px solid var(--pastel); }
+  .c-icon { font-size:20px; }
+  .social-links { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+  .social-btn { display:inline-flex; align-items:center; gap:7px; padding:10px 18px; border-radius:24px; font-size:13px; font-weight:900; color:white; border:none; cursor:pointer; transition:transform .2s, box-shadow .2s; text-decoration:none; }
+  .social-btn:hover { transform:translateY(-2px); box-shadow:0 6px 16px rgba(0,0,0,.18); }
+  .btn-whatsapp  { background:#25D366; }
+  .btn-instagram { background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366); }
+  .btn-facebook  { background:#1877F2; }
+  .btn-tiktok    { background:#010101; }
+  .contact-form-group { margin-bottom:14px; }
+  .contact-form-group label { display:block; font-size:13px; font-weight:900; color:var(--azul); margin-bottom:5px; }
+  .contact-input, .contact-textarea { width:100%; padding:11px 14px; border:2px solid var(--pastel); border-radius:var(--r-sm); background:var(--hielo); color:var(--text); font-size:14px; font-weight:700; outline:none; transition:border-color .2s; }
+  .contact-input:focus, .contact-textarea:focus { border-color:var(--cielo); }
+  .contact-textarea { min-height:120px; resize:vertical; }
+
+  /* ============================================================
+     FOOTER
+  ============================================================ */
+  footer { background:linear-gradient(135deg,var(--azul-dark),var(--azul)); color:white; padding:56px clamp(18px,5vw,72px) 24px; }
+  .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:32px; margin-bottom:40px; }
+  .footer-brand strong { font-family:var(--font-t); font-size:26px; font-weight:900; display:block; margin-bottom:8px; background:linear-gradient(90deg,var(--pastel),white); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  .footer-brand p { font-size:14px; color:rgba(255,255,255,.78); font-weight:700; max-width:280px; line-height:1.7; }
+  .footer-social { display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; }
+  .footer-social a { width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,.14); color:white; display:flex; align-items:center; justify-content:center; font-size:16px; transition:background .2s, transform .2s; text-decoration:none; }
+  .footer-social a:hover { background:rgba(255,255,255,.28); transform:scale(1.1); }
+  .footer-col h4 { font-family:var(--font-t); font-size:16px; font-weight:900; margin-bottom:16px; color:var(--pastel); }
+  .footer-col ul { list-style:none; }
+  .footer-col ul li { margin-bottom:10px; }
+  .footer-col ul li a { color:rgba(255,255,255,.78); font-size:14px; font-weight:700; transition:color .2s; display:flex; align-items:center; gap:7px; }
+  .footer-col ul li a:hover { color:white; }
+  .footer-bottom { border-top:1px solid rgba(255,255,255,.14); padding-top:20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:13px; color:rgba(255,255,255,.65); font-weight:700; }
+  .footer-bottom a { color:var(--pastel); }
+  .footer-bottom a:hover { color:white; }
+
+  /* ============================================================
+     TOAST + BACK-TO-TOP
+  ============================================================ */
+  .toast { position:fixed; bottom:24px; right:24px; z-index:999; background:white; border-radius:var(--r-sm); padding:14px 20px; box-shadow:0 8px 32px rgba(0,0,0,.18); border-left:4px solid var(--azul); max-width:320px; display:flex; align-items:center; gap:12px; transform:translateX(140%); transition:transform .4s cubic-bezier(.34,1.56,.64,1); font-weight:800; font-size:14px; color:var(--text); }
+  .toast.show { transform:translateX(0); }
+  .toast-icon { font-size:22px; flex-shrink:0; }
+  .back-top { position:fixed; bottom:90px; right:24px; z-index:90; width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg,var(--celeste),var(--azul)); color:white; border:none; font-size:20px; cursor:pointer; box-shadow:0 4px 16px rgba(8,123,206,.35); display:flex; align-items:center; justify-content:center; transition:transform .2s, opacity .3s; opacity:0; pointer-events:none; }
+  .back-top.visible { opacity:1; pointer-events:auto; }
+  .back-top:hover { transform:translateY(-3px); }
+
+  .delivery-choice { display:flex; flex-wrap:wrap; gap:10px; }
+  .delivery-choice label { flex:1 1 230px; padding:13px; border:1px solid rgba(8,123,206,.2); border-radius:14px; background:#f0faff; cursor:pointer; font-weight:900; }
+  .delivery-choice input { accent-color:var(--azul); margin-right:7px; }
+  .delivery-map-card { margin-top:14px; padding:14px; border:1px solid rgba(8,123,206,.18); border-radius:16px; background:#f4fbff; }
+  .delivery-map-card p { font-size:12px; margin:6px 0; color:var(--text-m); }
+  .delivery-map-card iframe { display:block; width:100%; height:230px; border:0; border-radius:12px; margin:10px 0; background:#e6f4fb; }
+  .delivery-map-card a { color:var(--azul-dark); font-weight:900; text-decoration:underline; }
+  .delivery-confirm-note { padding:9px; background:#fff8e8; border-radius:9px; color:#76520a !important; }
+  @media(max-width:520px) { .delivery-choice label { flex-basis:100%; } .delivery-map-card iframe { height:190px; } }
+
+  /* ============================================================
+     ANIMACIONES GLOBALES
+  ============================================================ */
+  @keyframes fadeSlideUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+  .reveal { opacity:0; transform:translateY(24px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+
+  /* ============================================================
+     RESPONSIVE
+  ============================================================ */
+  @media (max-width: 1024px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-right {
+      flex-direction: row; flex-wrap: wrap;
+      justify-content: center; align-items: flex-end;
+      padding: 0 20px 20px; gap: 16px;
+    }
+    .cat-bubble {
+      bottom: calc(100% + 10px); right: auto;
+      left: 50%; transform-origin: bottom center;
+      transform: scale(.55) translateX(-50%);
+    }
+    .cat-bubble.show { transform: scale(1) translateX(-50%); }
+    .about-grid  { grid-template-columns: 1fr; }
+    .about-img-wrap { max-width: 500px; margin: 0 auto; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-grid { grid-template-columns: repeat(2,1fr); }
+    .g-item:nth-child(1) { grid-column:span 1; grid-row:span 1; }
+    .g-item:nth-child(4) { grid-column:span 1; }
+  }
+  @media (max-width: 768px) {
+    .hamburger { display: flex; }
+    .main-nav {
+      display: none; position: absolute;
+      top: 72px; left: 0; right: 0;
+      background: white; padding: 16px;
+      box-shadow: 0 8px 24px rgba(8,123,206,.14);
+      z-index: 99; flex-direction: column; gap: 4px;
+    }
+    .main-nav.open { display: flex; }
+    .search-wrap {
+      display: none; position: absolute;
+      top: 72px; left: 0; right: 0;
+      background: white; padding: 10px 16px; z-index: 98;
+    }
+    .search-wrap.open { display: block; }
+    .search-input { width: 100%; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .sizes-grid   { grid-template-columns: 1fr; }
+    .size-card.featured { transform: scale(1); }
+    .review-name-row { grid-template-columns: 1fr; }
+    .eco-hero-strip { grid-template-columns: 1fr; }
+    .eco-features-trio { grid-template-columns: 1fr; }
+    .eco-steps { grid-template-columns: repeat(2,1fr); }
+    .review-cats { grid-template-columns: 1fr; }
+    .hero-left { padding: 32px 20px; }
+    .hero-title { font-size: clamp(44px,11vw,68px); }
+    .hero-eco   { display: none; }
+  }
+  @media (max-width: 480px) {
+    .footer-grid   { grid-template-columns: 1fr; }
+    .products-grid { grid-template-columns: 1fr; }
+    .promos-grid   { grid-template-columns: 1fr; }
+    .gallery-grid  { grid-template-columns: repeat(2,1fr); }
+    html { scroll-padding-top: 72px; }
+  }
+
+  /* CONTACTO, UBICACIÓN Y PEDIDOS */
+  .contact-grid { align-items: stretch; }
+  .contact-card, .visit-card, .hours-card, .checkout-card { background:rgba(255,255,255,.94); border:1px solid rgba(8,123,206,.14); box-shadow:var(--shadow); border-radius:24px; }
+  .contact-card { padding:clamp(20px,3vw,32px); }
+  .contact-card h3,.visit-card h3,.hours-card h3,.checkout-card h3 { color:var(--azul-dark); font-family:var(--font-t); font-size:22px; margin-bottom:14px; }
+  .contact-line { margin:10px 0; }
+  .social-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .social-btn { justify-content:center; min-height:46px; border-radius:14px; font-weight:900; }
+  .visit-grid { display:grid; grid-template-columns:1.2fr .8fr; gap:18px; margin-top:22px; }
+  .visit-card,.hours-card { padding:clamp(18px,3vw,28px); }
+  .map-frame { width:100%; height:260px; border:0; border-radius:16px; margin-top:14px; }
+  .hours-list { list-style:none; display:grid; gap:10px; }
+  .hours-list li { display:flex; justify-content:space-between; gap:12px; padding:10px 12px; border-radius:12px; background:#eaf8ff; font-weight:800; }
+  .checkout-card { padding:22px; margin-top:16px; }
+  .checkout-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .checkout-field { display:flex; flex-direction:column; gap:5px; margin:8px 0; }
+  .checkout-field label { font-weight:800; color:var(--azul-dark); font-size:13px; }
+  .checkout-field input,.checkout-field select,.checkout-field textarea { width:100%; border:2px solid #c8eaff; border-radius:12px; padding:11px 12px; background:#f8fdff; color:var(--text); outline:none; }
+  .checkout-field input:focus,.checkout-field select:focus,.checkout-field textarea:focus { border-color:var(--cielo); }
+  .checkout-wide { grid-column:1/-1; }
+  .payment-choice { display:flex; flex-wrap:wrap; gap:10px; margin:12px 0; }
+  .payment-choice label { background:#eaf8ff; border:1px solid #b8e7ff; border-radius:12px; padding:10px 13px; font-weight:800; }
+  .qr-box { display:none; padding:15px; margin-top:12px; border:2px dashed #8bd7fa; border-radius:16px; text-align:center; background:#f3fbff; }
+  .qr-box img { width:min(220px,80%); margin:10px auto; border-radius:12px; }
+  .order-result { display:none; margin-top:16px; padding:16px; border-radius:16px; background:#eaf8ff; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .account-modal { display:none; position:fixed; inset:0; z-index:300; background:rgba(4,35,58,.62); padding:18px; align-items:center; justify-content:center; }
+  .account-modal.open { display:flex; }
+  .account-box { width:min(440px,100%); background:white; border-radius:22px; padding:24px; box-shadow:0 20px 60px #002b4b55; }
+  .cart-checkout-btn { width:100%; margin:8px 0; padding:14px; border:0; border-radius:14px; color:#fff; font-weight:900; background:linear-gradient(135deg,var(--azul),var(--cielo)); cursor:pointer; }
+  @media(max-width:700px) { .visit-grid,.checkout-grid { grid-template-columns:1fr; } .checkout-wide { grid-column:auto; } .hours-list li { flex-direction:column; gap:2px; } }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <span>🚚 Delivery en Oruro · ¡Haz tu pedido desde nuestra web! 💙</span>
+    <div class="social-mini">
+      <a href="#contacto" aria-label="TikTok">🎵</a>
+      <a href="#contacto" aria-label="Instagram">📸</a>
+      <a href="#contacto" aria-label="Facebook">👍</a>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header" role="banner">
+    <!-- LOGO REAL: images/logo.png -->
+    <a class="logo-wrap" href="#inicio" aria-label="EcoBocado inicio">
+      <img class="logo-img" src="images/logo.png" alt="Logo EcoBocado">
+      <div class="logo-text">
+        <strong>EcoBocado</strong>
+        <small>Delicioso para ti, bueno para el planeta 🌍</small>
+      </div>
+    </a>
+
+    <nav aria-label="Menú principal">
+      <ul class="main-nav" id="mainNav" role="list">
+        <li><a href="#inicio"      class="active">🏠 Inicio</a></li>
+        <li><a href="#productos">          🎂 Productos</a></li>
+        <li><a href="#galeria">            📷 Galería</a></li>
+        <li><a href="#promociones">        🎁 Promociones</a></li>
+        <li><a href="#nosotros">           💚 Nosotros</a></li>
+        <li><a href="#contacto">           ✉️ Contacto</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-icons">
+      <div class="search-wrap" id="searchWrap">
+        <input class="search-input" type="search" placeholder="Buscar postres..."
+               aria-label="Buscar postres" id="searchInput">
+        <button class="search-btn" aria-label="Buscar" onclick="doSearch()">🔍</button>
+      </div>
+      <button class="icon-btn" type="button" onclick="openAccountModal()" aria-label="Mi cuenta">👤</button>
+      <button class="icon-btn" aria-label="Carrito" onclick="goToCart()" id="cartBtn">
+        🛒
+        <span class="cart-badge" id="cartBadge" style="display:none">0</span>
+      </button>
+    </div>
+
+    <button class="hamburger" id="hamburgerBtn"
+            aria-label="Abrir menú" aria-expanded="false"
+            onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+
+    <!-- ══════════════════════════════════════════════════════
+         SECCIÓN INICIO — HERO COMPLETO
+         Fondo: images/fonoo.jpg
+         Izq: título ECOBOCADO + botones
+         Der: images/productios2.jpg + images/ungato.png
+    ══════════════════════════════════════════════════════ -->
+    <section class="hero" id="inicio" aria-label="Bienvenida EcoBocado">
+
+      <!-- FONDO REAL: fonoo.jpg -->
+      <img class="hero-bg" src="images/fonoo.jpg"
+           alt="Fondo inicio EcoBocado" loading="eager" decoding="async">
+
+      <!-- Burbujas decorativas -->
+      <div class="bubble"></div>
+      <div class="bubble"></div>
+      <div class="bubble"></div>
+      <div class="bubble"></div>
+
+      <!-- Huellas + hojas -->
+      <span class="deco-paw"  aria-hidden="true">🐾</span>
+      <span class="deco-paw"  aria-hidden="true">🐾</span>
+      <span class="deco-paw"  aria-hidden="true">🐾</span>
+      <span class="deco-leaf" aria-hidden="true">🌿</span>
+      <span class="deco-leaf" aria-hidden="true">🍃</span>
+      <span class="deco-leaf" aria-hidden="true">🌱</span>
+
+      <!-- ── IZQUIERDA: texto ── -->
+      <div class="hero-left">
+        <div class="hero-badge">
+          <span>🌱</span> Postres 100% comestibles · Oruro, Bolivia <span>🌿</span>
+        </div>
+
+        <h1 class="hero-title">ECOBOCADO</h1>
+
+        <p class="hero-lema">🌿 Delicioso para ti, bueno para el planeta 💚</p>
+
+        <div class="hero-chips">
+          <span class="hero-chip">🌱 Sin plásticos</span>
+          <span class="hero-chip">♻️ Cuida el planeta</span>
+          <span class="hero-chip">💚 Hecho con amor</span>
+        </div>
+
+        <div class="hero-btns">
+          <a class="btn btn-white"   href="#productos">🎂 ¡Crea tu EcoBocado!</a>
+          <a class="btn btn-outline" href="#ecobocado-exp">🌿 Descubre nuestra experiencia</a>
+          <a class="btn btn-primary" href="#promociones">🎁 ¡Quiero una promoción!</a>
+        </div>
+      </div>
+
+      <!-- ── DERECHA: postres + gatito chef ── -->
+      <div class="hero-right">
+
+        <!-- Stage: productos al lado del gato -->
+        <div class="hero-stage">
+
+          <!-- POSTRES REALES: productios2.jpg -->
+          <img class="productos-img" src="images/productios2.jpg"
+               alt="Postres EcoBocado — 5 sabores" loading="eager">
+
+          <!-- GATITO CHEF INTERACTIVO: ungato.png -->
+          <div class="chef-wrap" id="chefWrap"
+               role="button" tabindex="0"
+               aria-label="Gatito chef EcoBocado — haz clic para bienvenida"
+               onclick="triggerWelcome()"
+               onkeydown="if(event.key==='Enter')triggerWelcome()">
+
+            <div class="chef-ring"></div>
+
+            <div class="chef-hint" id="chefHint" aria-hidden="true">¡Haz clic en mí! 🐾</div>
+
+            <!-- Imagen real del gatito -->
+            <img class="chef-img" id="chefImg"
+                 src="images/ungato.png"
+                 alt="Gatito chef EcoBocado con gorro blanco y delantal celeste"
+                 loading="eager">
+
+            <!-- Globo de bienvenida -->
+            <div class="cat-bubble" id="catBubble" aria-live="polite">
+              <span class="cb-emoji">😸</span>
+              <span class="cb-title">¡Hola! Soy EcoGato 🐾</span>
+              <span class="cb-msg" id="cbMsg"></span>
+              <button class="cb-audio-btn" id="cbAudioBtn"
+                      onclick="repeatSpeech(event)" aria-label="Repetir con voz">
+                🔊 Escuchar
+              </button>
+            </div>
+
+          </div><!-- /chef-wrap -->
+        </div><!-- /hero-stage -->
+
+        <!-- Chips eco -->
+        <div class="hero-eco" aria-hidden="true">
+          <span class="eco-chip-sm">🌱 Sin plásticos</span>
+          <span class="eco-chip-sm">♻️ Cuida el planeta</span>
+          <span class="eco-chip-sm">💚 Hecho con amor</span>
+        </div>
+
+      </div><!-- /hero-right -->
+    </section>
+
+    <!-- FLAVORS STRIP -->
+    <div class="flavors-strip" aria-label="Nuestros sabores">
+      <span class="flavors-strip-label">Nuestros Sabores 🐾</span>
+      <a class="flavor-chip" href="#productos">🍌 Plátano</a>
+      <a class="flavor-chip" href="#productos">🍎 Manzana</a>
+      <a class="flavor-chip" href="#productos">🫐 Arándano</a>
+      <a class="flavor-chip" href="#productos">🍓 Fresa</a>
+      <a class="flavor-chip" href="#productos">🍑 Durazno</a>
+    </div>
+
+    <!-- ══════════════════════════════════════════════
+         PRODUCTOS
+    ══════════════════════════════════════════════ -->
+    <section class="section" id="productos" aria-labelledby="productos-title">
+      <div class="section-header reveal">
+        <div class="section-tag">🎂 Nuestros Productos</div>
+        <h2 class="section-title" id="productos-title">Nuestros Sabores</h2>
+        <p class="section-desc">Elige tu favorito 🐾 Postres artesanales con recipiente y cuchara comestibles</p>
+      </div>
+
+      <div class="products-grid">
+
+        <!-- ── PLÁTANO ── -->
+        <article class="product-card reveal" data-flavor="Plátano">
+          <div class="product-img-wrap">
+            <img class="product-img" loading="lazy"
+                 src="images/platano.jpg"
+                 alt="EcoBocado sabor Plátano">
+            <span class="product-flavor-badge badge-banana">🍌 Plátano</span>
+            <span class="product-price-badge">desde Bs 7</span>
+          </div>
+          <div class="product-body">
+            <h3 class="product-name">EcoBocado Plátano</h3>
+            <p class="product-question">¿Te animas a descubrir un postre con el sabor dulce y cremoso del plátano maduro?</p>
+            <p class="product-desc">Mousse suave de plátano natural sobre una base crujiente de galleta comestible, decorado con rodajas de plátano y granola. ¡Una experiencia completa desde la primera hasta la última cucharada!</p>
+            <div class="product-size-row">
+              <button class="size-btn" data-size="Mini"    data-price="7"  onclick="selectSize(this, 'platano')">🐾 Mini<br><b>Bs 7</b></button>
+              <button class="size-btn selected" data-size="Mediano" data-price="15" onclick="selectSize(this, 'platano')">⭐ Mediano<br><b>Bs 15</b></button>
+              <button class="size-btn" data-size="Especial" data-price="22" onclick="selectSize(this, 'platano')">✨ Especial<br><b>Bs 22</b></button>
+            </div>
+            <div class="product-footer">
+              <div class="product-price" id="price-platano">Bs 15 <small>Mediano</small></div>
+              <button class="add-btn" onclick="addProductToCart('platano')">🛒 Agregar</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ── MANZANA ── -->
+        <article class="product-card reveal" data-flavor="Manzana">
+          <div class="product-img-wrap">
+            <img class="product-img" loading="lazy"
+                 src="images/manzana.jpg"
+                 alt="EcoBocado sabor Manzana">
+            <span class="product-flavor-badge badge-apple">🍎 Manzana</span>
+            <span class="product-price-badge">desde Bs 7</span>
+          </div>
+          <div class="product-body">
+            <h3 class="product-name">EcoBocado Manzana</h3>
+            <p class="product-question">¿Qué tal un postre fresco y crujiente con el toque natural de la manzana?</p>
+            <p class="product-desc">Cremoso mousse de manzana con un toque de canela, sobre base de galleta artesanal comestible. Decorado con láminas frescas de manzana. ¡Dulce, natural y sin desperdicios!</p>
+            <div class="product-size-row">
+              <button class="size-btn" data-size="Mini"    data-price="7"  onclick="selectSize(this, 'manzana')">🐾 Mini<br><b>Bs 7</b></button>
+              <button class="size-btn selected" data-size="Mediano" data-price="15" onclick="selectSize(this, 'manzana')">⭐ Mediano<br><b>Bs 15</b></button>
+              <button class="size-btn" data-size="Especial" data-price="22" onclick="selectSize(this, 'manzana')">✨ Especial<br><b>Bs 22</b></button>
+            </div>
+            <div class="product-footer">
+              <div class="product-price" id="price-manzana">Bs 15 <small>Mediano</small></div>
+              <button class="add-btn" onclick="addProductToCart('manzana')">🛒 Agregar</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ── ARÁNDANO ── -->
+        <article class="product-card reveal" data-flavor="Arándano">
+          <div class="product-img-wrap">
+            <img class="product-img" loading="lazy"
+                 src="images/arandano.jpg"
+                 alt="EcoBocado sabor Arándano">
+            <span class="product-flavor-badge badge-blueberry">🫐 Arándano</span>
+            <span class="product-price-badge">desde Bs 7</span>
+          </div>
+          <div class="product-body">
+            <h3 class="product-name">EcoBocado Arándano</h3>
+            <p class="product-question">¿Te atreves a probar el postre morado más especial y antioxidante de EcoBocado?</p>
+            <p class="product-desc">Intenso mousse de arándanos frescos con crema suave sobre base de galleta comestible. Coronado con arándanos naturales y un toque de menta. ¡Color, sabor y salud en cada bocado!</p>
+            <div class="product-size-row">
+              <button class="size-btn" data-size="Mini"    data-price="7"  onclick="selectSize(this, 'arandano')">🐾 Mini<br><b>Bs 7</b></button>
+              <button class="size-btn selected" data-size="Mediano" data-price="15" onclick="selectSize(this, 'arandano')">⭐ Mediano<br><b>Bs 15</b></button>
+              <button class="size-btn" data-size="Especial" data-price="22" onclick="selectSize(this, 'arandano')">✨ Especial<br><b>Bs 22</b></button>
+            </div>
+            <div class="product-footer">
+              <div class="product-price" id="price-arandano">Bs 15 <small>Mediano</small></div>
+              <button class="add-btn" onclick="addProductToCart('arandano')">🛒 Agregar</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ── FRESA ── -->
+        <article class="product-card reveal" data-flavor="Fresa">
+          <div class="product-img-wrap">
+            <img class="product-img" loading="lazy"
+                 src="images/fresa.jpg"
+                 alt="EcoBocado sabor Fresa">
+            <span class="product-flavor-badge badge-strawberry">🍓 Fresa</span>
+            <span class="product-price-badge">desde Bs 7</span>
+          </div>
+          <div class="product-body">
+            <h3 class="product-name">EcoBocado Fresa</h3>
+            <p class="product-question">¿Imaginas morder una fresa madura y jugosa en cada cucharada de postre?</p>
+            <p class="product-desc">Delicioso mousse de fresas frescas y naturales sobre base artesanal de galleta comestible. Sin colorantes, sin conservantes. ¡Pura fresa, puro amor!</p>
+            <div class="product-size-row">
+              <button class="size-btn" data-size="Mini"    data-price="7"  onclick="selectSize(this, 'fresa')">🐾 Mini<br><b>Bs 7</b></button>
+              <button class="size-btn selected" data-size="Mediano" data-price="15" onclick="selectSize(this, 'fresa')">⭐ Mediano<br><b>Bs 15</b></button>
+              <button class="size-btn" data-size="Especial" data-price="22" onclick="selectSize(this, 'fresa')">✨ Especial<br><b>Bs 22</b></button>
+            </div>
+            <div class="product-footer">
+              <div class="product-price" id="price-fresa">Bs 15 <small>Mediano</small></div>
+              <button class="add-btn" onclick="addProductToCart('fresa')">🛒 Agregar</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ── DURAZNO ── -->
+        <article class="product-card reveal" data-flavor="Durazno">
+          <div class="product-img-wrap">
+            <img class="product-img" loading="lazy"
+                 src="images/durazno.jpg"
+                 alt="EcoBocado sabor Durazno">
+            <span class="product-flavor-badge badge-peach">🍑 Durazno</span>
+            <span class="product-price-badge">desde Bs 7</span>
+          </div>
+          <div class="product-body">
+            <h3 class="product-name">EcoBocado Durazno</h3>
+            <p class="product-question">¿Listo para un postre suave y aromático que sabe a verano en cada bocado?</p>
+            <p class="product-desc">Cremoso mousse de durazno natural con notas de vainilla sobre base crujiente de galleta comestible. Decorado con trozos de durazno fresco. ¡Suave, perfumado e irresistible!</p>
+            <div class="product-size-row">
+              <button class="size-btn" data-size="Mini"    data-price="7"  onclick="selectSize(this, 'durazno')">🐾 Mini<br><b>Bs 7</b></button>
+              <button class="size-btn selected" data-size="Mediano" data-price="15" onclick="selectSize(this, 'durazno')">⭐ Mediano<br><b>Bs 15</b></button>
+              <button class="size-btn" data-size="Especial" data-price="22" onclick="selectSize(this, 'durazno')">✨ Especial<br><b>Bs 22</b></button>
+            </div>
+            <div class="product-footer">
+              <div class="product-price" id="price-durazno">Bs 15 <small>Mediano</small></div>
+              <button class="add-btn" onclick="addProductToCart('durazno')">🛒 Agregar</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ── PERSONALIZA TU ECOBOCADO ── -->
+        <div class="personalizer-card reveal">
+          <div style="font-size:48px;text-align:center;margin-bottom:12px;">🐱✨</div>
+          <h3>Personaliza tu EcoBocado</h3>
+          <p>Crea el postre exacto que quieres 💫 Elige sabor y tamaño</p>
+
+          <div class="pers-label">🍓 Sabor</div>
+          <select class="pers-select" id="persSabor">
+            <option value="Plátano">🍌 Plátano</option>
+            <option value="Manzana">🍎 Manzana</option>
+            <option value="Arándano">🫐 Arándano</option>
+            <option value="Fresa" selected>🍓 Fresa</option>
+            <option value="Durazno">🍑 Durazno</option>
+          </select>
+
+          <div class="pers-label">📏 Tamaño</div>
+          <select class="pers-select" id="persTamano" onchange="updatePersTotal()">
+            <option value="7">🐾 Mini – Bs 7</option>
+            <option value="15" selected>⭐ Mediano – Bs 15</option>
+            <option value="22">✨ Especial – Bs 22</option>
+          </select>
+
+          <div class="pers-total">
+            <small>Total</small>
+            <span id="persTotalVal">Bs 15</span>
+          </div>
+
+          <button class="btn btn-white" style="width:100%;justify-content:center;"
+                  onclick="addPersToCart()">🛒 Agregar al carrito</button>
+        </div>
+
+      </div><!-- /products-grid -->
+
+      <!-- ════════════════════════════════════
+           SECCIÓN TOPPINGS
+      ════════════════════════════════════ -->
+      <div class="toppings-section reveal" id="toppingsSection">
+
+        <button class="toppings-toggle" onclick="toggleToppings()"
+                aria-expanded="false" aria-controls="toppingsPanel">
+          <div class="toppings-toggle-left">
+            <span class="toppings-toggle-emoji">🍫</span>
+            <div class="toppings-toggle-text">
+              <strong>¡Personaliza aún más tu EcoBocado!</strong>
+              <span>¿Deseas añadir un topping? Haz clic aquí 👇</span>
+            </div>
+          </div>
+          <span class="toppings-arrow" id="toppingsArrow">▼</span>
+        </button>
+
+        <div class="toppings-panel" id="toppingsPanel" role="region">
+
+          <p class="toppings-panel-title">🎨 Elige tus toppings (opcionales — no incluidos en precio base)</p>
+
+          <div class="toppings-grid" id="toppingsGrid">
+            <!-- JS los genera dinámicamente -->
+          </div>
+
+          <div class="toppings-summary">
+            <div>
+              <div class="toppings-total-label">Total con toppings seleccionados:</div>
+              <div class="toppings-total-price" id="toppingsTotalDisplay">Bs 0</div>
+            </div>
+            <button class="toppings-add-btn" onclick="addToppingsToCart()">
+              🛒 Agregar toppings al carrito
+            </button>
+          </div>
+
+        </div><!-- /toppings-panel -->
+      </div><!-- /toppings-section -->
+
+    </section>
+
+    <!-- TAMAÑOS -->
+        <!-- ══════════════════════════════════════════════
+         RESEÑAS Y COMENTARIOS (reemplaza sección Tamaños)
+    ══════════════════════════════════════════════ -->
+    <section class="section section-alt" id="tamanos" aria-labelledby="reviews-title">
+      <div class="section-header reveal">
+        <div class="section-tag">⭐ Opiniones</div>
+        <h2 class="section-title" id="reviews-title">¡Tu opinión también hace especial a EcoBocado! 💙</h2>
+        <p class="section-desc">¿Qué te pareció tu experiencia con EcoBocado? ¡Cuéntanoslo! 🐾</p>
+      </div>
+
+      <div class="reviews-section">
+
+        <!-- Promedio general -->
+        <div class="reviews-header reveal">
+          <div class="reviews-stars-avg">
+            <div class="avg-num" id="avgNum">—</div>
+            <div>
+              <div class="stars-big" id="avgStars">☆☆☆☆☆</div>
+              <div class="reviews-count" id="reviewsCount">Sé el primero en dejar tu opinión 🐱</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulario de reseña -->
+        <div class="review-form-card reveal">
+          <h3>✍️ Escribe tu reseña</h3>
+          <p>Tu opinión ayuda a mejorar EcoBocado y a otros clientes a elegir mejor. ¡Gracias! 💙</p>
+          <div class="review-name-row">
+            <input class="review-input" type="text" id="reviewName"
+                   placeholder="Tu nombre (ej. María G.)" maxlength="40">
+            <input class="review-input" type="text" id="reviewSabor"
+                   placeholder="¿Qué sabor probaste? 🍓" maxlength="30">
+          </div>
+          <span class="star-selector-label">⭐ Calificación general</span>
+          <div class="star-selector" id="starSelector" role="group" aria-label="Calificación">
+            <button class="star-btn" data-val="1" onclick="setStars(1)" aria-label="1 estrella">⭐</button>
+            <button class="star-btn" data-val="2" onclick="setStars(2)" aria-label="2 estrellas">⭐</button>
+            <button class="star-btn" data-val="3" onclick="setStars(3)" aria-label="3 estrellas">⭐</button>
+            <button class="star-btn" data-val="4" onclick="setStars(4)" aria-label="4 estrellas">⭐</button>
+            <button class="star-btn" data-val="5" onclick="setStars(5)" aria-label="5 estrellas">⭐</button>
+          </div>
+          <div class="review-cats">
+            <div>
+              <span class="review-cat-label">🍓 Sabor</span>
+              <div class="cat-stars">
+                <button class="cat-star-btn" data-cat="sabor" data-val="1" onclick="setCatStars('sabor',1)">★</button>
+                <button class="cat-star-btn" data-cat="sabor" data-val="2" onclick="setCatStars('sabor',2)">★</button>
+                <button class="cat-star-btn" data-cat="sabor" data-val="3" onclick="setCatStars('sabor',3)">★</button>
+                <button class="cat-star-btn" data-cat="sabor" data-val="4" onclick="setCatStars('sabor',4)">★</button>
+                <button class="cat-star-btn" data-cat="sabor" data-val="5" onclick="setCatStars('sabor',5)">★</button>
+              </div>
+            </div>
+            <div>
+              <span class="review-cat-label">🎨 Presentación</span>
+              <div class="cat-stars">
+                <button class="cat-star-btn" data-cat="presentacion" data-val="1" onclick="setCatStars('presentacion',1)">★</button>
+                <button class="cat-star-btn" data-cat="presentacion" data-val="2" onclick="setCatStars('presentacion',2)">★</button>
+                <button class="cat-star-btn" data-cat="presentacion" data-val="3" onclick="setCatStars('presentacion',3)">★</button>
+                <button class="cat-star-btn" data-cat="presentacion" data-val="4" onclick="setCatStars('presentacion',4)">★</button>
+                <button class="cat-star-btn" data-cat="presentacion" data-val="5" onclick="setCatStars('presentacion',5)">★</button>
+              </div>
+            </div>
+            <div>
+              <span class="review-cat-label">💚 Experiencia</span>
+              <div class="cat-stars">
+                <button class="cat-star-btn" data-cat="experiencia" data-val="1" onclick="setCatStars('experiencia',1)">★</button>
+                <button class="cat-star-btn" data-cat="experiencia" data-val="2" onclick="setCatStars('experiencia',2)">★</button>
+                <button class="cat-star-btn" data-cat="experiencia" data-val="3" onclick="setCatStars('experiencia',3)">★</button>
+                <button class="cat-star-btn" data-cat="experiencia" data-val="4" onclick="setCatStars('experiencia',4)">★</button>
+                <button class="cat-star-btn" data-cat="experiencia" data-val="5" onclick="setCatStars('experiencia',5)">★</button>
+              </div>
+            </div>
+          </div>
+          <textarea class="review-textarea" id="reviewText"
+                    placeholder="Cuéntanos tu experiencia: ¿qué te gustó más? ¿repetirías? ¿qué mejorarías? Todo feedback es bienvenido 🐾"
+                    maxlength="400"></textarea>
+          <button class="review-submit-btn" onclick="submitReview()">🐾 Publicar mi opinión</button>
+        </div>
+
+        <!-- Lista de reseñas -->
+        <div class="reviews-list" id="reviewsList">
+          <div class="reviews-empty" id="reviewsEmpty">
+            <span class="empty-emoji">🐱</span>
+            <p>Aún no hay reseñas. ¡Sé el primero en compartir tu experiencia con EcoBocado!</p>
+          </div>
+        </div>
+      </div>
+    </section>na experiencia única.</p>
+          <div class="size-price">Bs 12 <small>/ unidad</small></div>
+          <br><a class="btn btn-sky" href="#productos" style="margin-top:14px;display:inline-flex;">Ver sabores →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         NUESTRA PROPUESTA — REDISEÑO DETALLADO
+    ══════════════════════════════════════════════ -->
+    <section class="section section-dark" id="ecobocado-exp" aria-labelledby="eco-title">
+      <div class="section-header reveal">
+        <div class="section-tag">🌿 Nuestra propuesta</div>
+        <h2 class="section-title" id="eco-title">¿Qué hace diferente a EcoBocado? 🐾</h2>
+        <p class="section-desc">Una experiencia donde el recipiente y la cuchara también son parte del postre 💚</p>
+      </div>
+
+      <div class="eco-exp-wrap">
+
+        <!-- Hero diferenciador -->
+        <div class="eco-hero-strip reveal">
+          <div class="eco-hero-text">
+            <h3>El postre que puedes <span>comer completo</span> 🌿</h3>
+            <p>En EcoBocado reinventamos el concepto de postre. No solo disfrutas un delicioso mousse de fruta — tu recipiente de galleta artesanal y tu cuchara de chocolate también son parte de la experiencia.</p>
+            <p>Sin residuos. Sin plásticos. Solo sabor puro y una propuesta diferente que cuida el planeta.</p>
+            <div class="eco-diferencial-chips">
+              <span class="eco-dif-chip">🍪 Recipiente de galleta</span>
+              <span class="eco-dif-chip">🍫 Cuchara de chocolate</span>
+              <span class="eco-dif-chip">🍓 Mousse de frutas</span>
+              <span class="eco-dif-chip">♻️ Cero desperdicios</span>
+            </div>
+          </div>
+          <div class="eco-hero-visual">
+            <div class="eco-product-showcase">
+              <img src="images/productios2.jpg" alt="Postres EcoBocado — experiencia completa" loading="lazy">
+              <div class="eco-product-showcase-label">🐾 Nuestros EcoBocados reales</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Las 3 características únicas -->
+        <div class="eco-features-trio">
+          <div class="eco-feat-card reveal">
+            <span class="eco-feat-icon">🍪</span>
+            <div class="eco-feat-title">
+              Recipiente de Galleta
+              <span>Base 100% comestible</span>
+            </div>
+            <p class="eco-feat-desc">Nuestros recipientes están elaborados con una mezcla artesanal de galleta crujiente. Puedes comerlo completo — ¡es parte del postre! Crujiente por fuera, suave por dentro.</p>
+            <span class="eco-feat-badge">🌿 Sin empaques plásticos</span>
+          </div>
+          <div class="eco-feat-card reveal">
+            <span class="eco-feat-icon">🍫</span>
+            <div class="eco-feat-title">
+              Cuchara de Chocolate
+              <span>El utensilio también se come</span>
+            </div>
+            <p class="eco-feat-desc">Olvidaste los cubiertos plásticos. Nuestra cuchara de chocolate oscuro y blanco es el complemento perfecto. Úsala para servir y luego ¡disfrútala también!</p>
+            <span class="eco-feat-badge">🍫 Chocolate artesanal</span>
+          </div>
+          <div class="eco-feat-card reveal">
+            <span class="eco-feat-icon">🍓</span>
+            <div class="eco-feat-title">
+              Mousse de Frutas Naturales
+              <span>El corazón del EcoBocado</span>
+            </div>
+            <p class="eco-feat-desc">En el centro, un mousse cremoso elaborado con frutas frescas y naturales. Sin colorantes artificiales, sin conservantes. Solo el sabor auténtico de la fruta en cada cucharada.</p>
+            <span class="eco-feat-badge">🍓 Frutas 100% naturales</span>
+          </div>
+        </div>
+
+        <!-- Proceso paso a paso -->
+        <div class="eco-process reveal">
+          <p class="eco-process-title">🐾 ¿Cómo disfrutas un EcoBocado?</p>
+          <div class="eco-steps">
+            <div class="eco-step">
+              <div class="eco-step-num">1</div>
+              <div class="eco-step-icon">🎯</div>
+              <div class="eco-step-text">Elige tu sabor favorito y tamaño ideal</div>
+            </div>
+            <div class="eco-step">
+              <div class="eco-step-num">2</div>
+              <div class="eco-step-icon">🍫</div>
+              <div class="eco-step-text">Usa la cuchara de chocolate para servir</div>
+            </div>
+            <div class="eco-step">
+              <div class="eco-step-num">3</div>
+              <div class="eco-step-icon">😋</div>
+              <div class="eco-step-text">Disfruta el mousse de frutas naturales</div>
+            </div>
+            <div class="eco-step">
+              <div class="eco-step-num">4</div>
+              <div class="eco-step-icon">🍪</div>
+              <div class="eco-step-text">¡Come también el recipiente de galleta!</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compromiso ambiental -->
+        <div class="eco-commit-strip reveal">
+          <span class="eco-commit-icon">🌍</span>
+          <div class="eco-commit-text">
+            <h4>Delicioso para ti, bueno para el planeta 🌿</h4>
+            <p>Cada EcoBocado que disfrutas es un pequeño gesto por el planeta. Sin plásticos de un solo uso, sin residuos innecesarios. Solo postres deliciosos que respetan el mundo en el que vivimos.</p>
+            <div class="eco-commit-chips">
+              <span class="eco-cc">♻️ Sin plásticos</span>
+              <span class="eco-cc">🌱 Ingredientes naturales</span>
+              <span class="eco-cc">💚 Cero desperdicios</span>
+              <span class="eco-cc">🏡 Hecho en Oruro</span>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /eco-exp-wrap -->
+    </section>
+
+    <!-- NOSOTROS -->
+        <!-- ══════════════════════════════════════════════
+         NUESTRA HISTORIA — REDISEÑO CON nuestrahistoria.jpg
+    ══════════════════════════════════════════════ -->
+    <section class="section" id="nosotros" aria-labelledby="nosotros-title">
+
+      <!-- Encabezado motivador -->
+      <div class="section-header reveal">
+        <div class="section-tag">💚 Nuestra Historia</div>
+        <h2 class="section-title" id="nosotros-title">Un pequeño sueño con un gran propósito 🌍</h2>
+        <p class="section-desc">Conoce quiénes somos, por qué hacemos lo que hacemos y hacia dónde vamos 🐾</p>
+      </div>
+
+      <!-- Bloque principal: imagen grande + texto -->
+      <div class="historia-grid reveal">
+
+        <!-- Imagen real: nuestrahistoria.jpg -->
+        <div class="historia-img-col">
+          <div class="historia-img-frame">
+            <img src="images/nuestrahistoria.jpg"
+                 alt="Nuestra Historia — EcoBocado" loading="lazy"
+                 class="historia-main-img">
+            <!-- Tarjeta flotante encima -->
+            <div class="historia-float-card">
+              <span class="hfc-emoji">🌿</span>
+              <div>
+                <strong>EcoBocado</strong>
+                <span>Oruro, Bolivia 🏔️</span>
+              </div>
+            </div>
+            <!-- Huellas decorativas -->
+            <span class="historia-deco" style="top:8%;right:8%">🐾</span>
+            <span class="historia-deco" style="bottom:18%;left:5%">🌱</span>
+          </div>
+        </div>
+
+        <!-- Texto motivador -->
+        <div class="historia-text-col">
+
+          <div class="historia-quote">
+            <span class="hq-mark">"</span>
+            Nació de un sueño: endulzar el mundo sin hacerle daño al planeta.
+          </div>
+
+          <p class="historia-p">
+            EcoBocado surgió con una idea simple pero poderosa: crear postres deliciosos que respeten la naturaleza. Cada postre que preparamos lleva mucho amor, ingredientes frescos y el compromiso de no dejar residuos innecesarios.
+          </p>
+          <p class="historia-p">
+            Nuestros recipientes de galleta artesanal y cucharas de chocolate son la prueba de que se puede disfrutar sin desperdiciar. Una experiencia completa, de principio a fin.
+          </p>
+          <p class="historia-p">
+            Estamos en Oruro, Bolivia, y cada día crecemos gracias a las personas que eligen apoyar un emprendimiento hecho con pasión, con valores y con sabor auténtico. 💙
+          </p>
+
+          <!-- Valores en tarjetas -->
+          <div class="historia-valores">
+            <div class="valor-card">
+              <span class="vc-icon">💡</span>
+              <strong>Innovación</strong>
+              <span>Postres únicos que nadie más ofrece</span>
+            </div>
+            <div class="valor-card">
+              <span class="vc-icon">🌿</span>
+              <strong>Sostenibilidad</strong>
+              <span>Sin plásticos, sin desperdicios</span>
+            </div>
+            <div class="valor-card">
+              <span class="vc-icon">❤️</span>
+              <strong>Pasión</strong>
+              <span>Cada postre hecho con amor</span>
+            </div>
+            <div class="valor-card">
+              <span class="vc-icon">🏡</span>
+              <strong>Local</strong>
+              <span>Oruro, Bolivia — 100% nuestro</span>
+            </div>
+          </div>
+
+          <!-- Facts de impacto -->
+          <div class="about-facts" style="margin-top:20px;">
+            <div class="fact-card"><div class="fact-emoji">🎂</div><strong>5 Sabores</strong><span>plátano, manzana, arándano, fresa, durazno</span></div>
+            <div class="fact-card"><div class="fact-emoji">📏</div><strong>3 Tamaños</strong><span>Mini · Mediano · Especial</span></div>
+            <div class="fact-card"><div class="fact-emoji">🌿</div><strong>0 Plásticos</strong><span>recipiente y cuchara comestibles</span></div>
+            <div class="fact-card"><div class="fact-emoji">📍</div><strong>Oruro, Bolivia</strong><span>delivery local con amor</span></div>
+          </div>
+
+          <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;">
+            <a class="btn btn-sky" href="#productos">🎂 Ver nuestros productos</a>
+            <a class="btn btn-white" href="#contacto">💬 Escribirnos</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Strip de equipo / misión -->
+      <div class="historia-mision-strip reveal">
+        <div class="hms-item">
+          <span class="hms-icon">🎯</span>
+          <strong>Nuestra misión</strong>
+          <p>Ofrecer postres creativos, deliciosos y sostenibles que cuiden el planeta sin sacrificar el sabor.</p>
+        </div>
+        <div class="hms-divider"></div>
+        <div class="hms-item">
+          <span class="hms-icon">🔭</span>
+          <strong>Nuestra visión</strong>
+          <p>Ser referente de postres eco-amigables en Bolivia, llevando felicidad y conciencia ambiental a cada bocado.</p>
+        </div>
+        <div class="hms-divider"></div>
+        <div class="hms-item">
+          <span class="hms-icon">🌱</span>
+          <strong>Nuestros valores</strong>
+          <p>Innovación, amor por la naturaleza, calidad artesanal y compromiso con nuestra comunidad orureña.</p>
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- GALERÍA ECOBOCADO -->
+    <section class="section" id="galeria" aria-labelledby="galeria-title">
+      <div class="section-header reveal">
+        <div class="section-tag">📸 Nuestro pequeño mundo azul</div>
+        <h2 class="section-title" id="galeria-title">Galería de EcoBocado</h2>
+        <p class="section-desc">Cada postre, cada sonrisa y cada detalle cuentan nuestra historia. 🐾</p>
+      </div>
+      <p class="gallery-intro">¡Explora EcoBocado! Mira nuestros postres comestibles, conoce nuestro espacio y descubre cómo preparamos cada experiencia con cariño.</p>
+      <div class="gallery-filters" role="group" aria-label="Filtrar fotografías de la galería">
+        <button class="gallery-filter active" type="button" data-gallery-filter="TODAS" aria-pressed="true">🐾 Todas</button>
+        <button class="gallery-filter" type="button" data-gallery-filter="PRODUCTOS" aria-pressed="false">🍰 Productos</button>
+        <button class="gallery-filter" type="button" data-gallery-filter="LOCAL" aria-pressed="false">🏡 Local</button>
+        <button class="gallery-filter" type="button" data-gallery-filter="CLIENTES FELICES" aria-pressed="false">💙 Clientes felices</button>
+        <button class="gallery-filter" type="button" data-gallery-filter="PROCESO" aria-pressed="false">👩‍🍳 Proceso</button>
+      </div>
+      <div class="gallery-grid" id="ecoGalleryGrid" role="list">
+        <figure class="g-item reveal" data-category="PRODUCTOS" role="listitem"><img loading="lazy" src="images/durazno.jpg" alt="EcoBocado de durazno"><figcaption class="g-overlay">🍑 EcoBocado de durazno</figcaption></figure>
+        <figure class="g-item reveal" data-category="PRODUCTOS" role="listitem"><img loading="lazy" src="images/productoespecial.jpg" alt="EcoBocado especial"><figcaption class="g-overlay">✨ Nuestro producto especial</figcaption></figure>
+        <figure class="g-item reveal" data-category="LOCAL" role="listitem"><img loading="lazy" src="images/local.jpg" alt="Espacio de EcoBocado"><figcaption class="g-overlay">🏡 Nuestro local</figcaption></figure>
+        <figure class="g-item reveal" data-category="LOCAL" role="listitem"><img loading="lazy" src="images/localsiti.jpg" alt="Ambiente de EcoBocado"><figcaption class="g-overlay">💙 Nuestro ambiente</figcaption></figure>
+        <figure class="g-item reveal" data-category="CLIENTES FELICES" role="listitem"><img loading="lazy" src="images/personas.jpg" alt="Clientes de EcoBocado"><figcaption class="g-overlay">😻 Clientes felices</figcaption></figure>
+        <figure class="g-item reveal" data-category="CLIENTES FELICES" role="listitem"><img loading="lazy" src="images/squishy.jpg" alt="Recuerdo de EcoBocado"><figcaption class="g-overlay">🐱 Un recuerdo especial</figcaption></figure>
+        <figure class="g-item reveal" data-category="PROCESO" role="listitem"><img loading="lazy" src="images/proceso.jpg" alt="Preparación de EcoBocado"><figcaption class="g-overlay">👩‍🍳 Preparando con cariño</figcaption></figure>
+        <figure class="g-item reveal" data-category="PROCESO" role="listitem"><img loading="lazy" src="images/procesos.jpg" alt="Proceso de elaboración de EcoBocado"><figcaption class="g-overlay">🍪 Cada detalle importa</figcaption></figure>
+      </div>
+      <p class="gallery-cat-note" id="galleryCategoryNote" aria-live="polite">Mostrando todas las fotografías de EcoBocado.</p>
+      <div class="gallery-more-wrap">
+        <button class="btn btn-sky" type="button" id="galleryMoreBtn" aria-expanded="false" aria-controls="galleryExtra">📸 Ver más fotos 💙</button>
+      </div>
+      <div class="gallery-extra" id="galleryExtra" aria-hidden="true">
+        <h3 class="gallery-extra-title">💙 ¡Nuestros clientes más felices! 🐾</h3>
+        <div class="gallery-feature-grid">
+          <figure class="gallery-feature"><img loading="lazy" src="images/personas.jpg" alt="Clientes compartiendo EcoBocado"><figcaption>Gracias por elegir y compartir EcoBocado.</figcaption></figure>
+          <figure class="gallery-feature"><img loading="lazy" src="images/squishy.jpg" alt="Detalle especial de EcoBocado"><figcaption>¡Cada visita forma parte de nuestra historia!</figcaption></figure>
+        </div>
+        <p class="gallery-cat-note">También puedes explorar las categorías Local y Proceso desde los filtros de arriba. 😺</p>
+      </div>
+    </section>
+
+    <!-- PROMOCIONES FESTIVAS -->
+    <section class="section" id="promociones" aria-labelledby="promos-title">
+      <div class="section-header reveal">
+        <div class="section-tag">🎁 ¡Momentos dulces para celebrar!</div>
+        <h2 class="section-title" id="promos-title">Promociones Especiales</h2>
+        <p class="section-desc">Una celebración se disfruta más con algo rico, detalles brillantes y mucho cariño. 💙🐾</p>
+      </div>
+      <div class="promos-festive reveal">
+        <div class="promo-sparkle-line" aria-hidden="true">✧ ✦ ❄ ✦ ✧ ✦ ❄ ✦ ✧</div>
+        <p class="promo-intro">¡Preparamos ideas especiales para compartir en Navidad, recibir el Año Nuevo y celebrar cumpleaños de enero y diciembre! Los productos y precios se pueden actualizar cuando definas cada combo.</p>
+        <div class="promo-countdown" role="timer" aria-live="off" aria-label="Cuenta regresiva para Navidad">
+          <span class="promo-countdown-label">¡SE ACABA EN!</span>
+          <div class="promo-timer" id="christmasCountdown">
+            <div class="promo-time-unit"><strong id="promoDays">--</strong><span>Días</span></div>
+            <div class="promo-time-unit"><strong id="promoHours">--</strong><span>Horas</span></div>
+            <div class="promo-time-unit"><strong id="promoMinutes">--</strong><span>Minutos</span></div>
+            <div class="promo-time-unit"><strong id="promoSeconds">--</strong><span>Segundos</span></div>
+          </div>
+          <p class="promo-countdown-note" id="christmasCountdownNote">Cuenta regresiva para la próxima Navidad · <span id="christmasCountdownYear"></span></p>
+        </div>
+        <div class="promos-grid">
+          <article class="promo-card christmas reveal" data-promo-card="christmas">
+            <div class="promo-photo"><img src="images/productoespecial.jpg" alt="Postre especial de EcoBocado para la temporada navideña" loading="lazy"><span class="promo-cat-stamp" aria-hidden="true">🎅</span><span class="promo-ribbon">EDICIÓN NAVIDEÑA</span></div>
+            <div class="promo-body">
+              <div class="promo-icon" aria-hidden="true">🎄🐱‍🍳✨</div>
+              <h3 class="promo-title">COMBO ESPECIAL NAVIDEÑO</h3>
+              <p class="promo-desc">Un detalle dulce para compartir, regalar y disfrutar en familia durante Navidad. 💙</p>
+              <div class="promo-details" data-promo-items="christmas">Contenido del combo: por configurar.</div>
+              <div class="promo-price"><span>Precio del combo</span><strong data-promo-price="christmas">Por configurar</strong></div>
+              <p class="promo-valid">📅 Temporada navideña · Disponibilidad y precio por confirmar.</p>
+              <a class="btn btn-sky" href="#contacto">Consultar este combo 🐱</a>
+            </div>
+          </article>
+          <article class="promo-card newyear reveal" data-promo-card="newyear">
+            <div class="promo-photo"><img src="images/productios2.jpg" alt="Selección de postres EcoBocado para Año Nuevo" loading="lazy"><span class="promo-cat-stamp" aria-hidden="true">🎆</span><span class="promo-ribbon">NUEVO COMIENZO</span></div>
+            <div class="promo-body">
+              <div class="promo-icon" aria-hidden="true">🥂🐱‍🍳🌟</div>
+              <h3 class="promo-title">COMBO ESPECIAL DE AÑO NUEVO</h3>
+              <p class="promo-desc">Un toque delicioso para recibir nuevos comienzos y compartir tus mejores momentos.</p>
+              <div class="promo-details" data-promo-items="newyear">Contenido del combo: por configurar.</div>
+              <div class="promo-price"><span>Precio del combo</span><strong data-promo-price="newyear">Por configurar</strong></div>
+              <p class="promo-valid">📅 Temporada de Año Nuevo · Disponibilidad y precio por confirmar.</p>
+              <a class="btn btn-sky" href="#contacto">Consultar este combo ✨</a>
+            </div>
+          </article>
+          <article class="promo-card january reveal" data-promo-card="birthdayJanuary">
+            <div class="promo-photo"><img src="images/durazno.jpg" alt="EcoBocado de durazno para cumpleaños de enero" loading="lazy"><span class="promo-cat-stamp" aria-hidden="true">🎂</span><span class="promo-ribbon">CUMPLEAÑEROS DE ENERO</span></div>
+            <div class="promo-body">
+              <div class="promo-icon" aria-hidden="true">🎈🐱‍🍳💙</div>
+              <h3 class="promo-title">COMBO PARA CUMPLEAÑEROS</h3>
+              <p class="promo-desc">¡Enero merece empezar con algo dulce! Celebra tu día con un combo especial de EcoBocado.</p>
+              <div class="promo-details" data-promo-items="birthdayJanuary">Contenido del combo: por configurar.</div>
+              <div class="promo-price"><span>Precio del combo</span><strong data-promo-price="birthdayJanuary">Por configurar</strong></div>
+              <p class="promo-valid">🎁 Para cumpleaños de enero · Consultar condiciones y disponibilidad.</p>
+              <a class="btn btn-sky" href="#contacto">Consultar mi combo 🎉</a>
+            </div>
+          </article>
+          <article class="promo-card december reveal" data-promo-card="birthdayDecember">
+            <div class="promo-photo"><img src="images/productoespecial.jpg" alt="Postre especial EcoBocado para cumpleaños de diciembre" loading="lazy"><span class="promo-cat-stamp" aria-hidden="true">🐱</span><span class="promo-ribbon">CUMPLEAÑEROS DE DICIEMBRE</span></div>
+            <div class="promo-body">
+              <div class="promo-icon" aria-hidden="true">🎂🐱‍🍳🎁</div>
+              <h3 class="promo-title">COMBO PARA CUMPLEAÑEROS</h3>
+              <p class="promo-desc">Cierra el año celebrando a lo grande con un detalle dulce, bonito y hecho con cariño.</p>
+              <div class="promo-details" data-promo-items="birthdayDecember">Contenido del combo: por configurar.</div>
+              <div class="promo-price"><span>Precio del combo</span><strong data-promo-price="birthdayDecember">Por configurar</strong></div>
+              <p class="promo-valid">🎁 Para cumpleaños de diciembre · Consultar condiciones y disponibilidad.</p>
+              <a class="btn btn-sky" href="#contacto">Consultar mi combo 🎉</a>
+            </div>
+          </article>
+        </div>
+        <p class="promo-config-note">💡 Los combos no muestran descuentos ni precios inventados. Cuando actualices la configuración, aquí aparecerán los productos incluidos y el importe que definas. 😺</p>
+        <div class="promo-sparkle-line" aria-hidden="true" style="margin:24px 0 0">🐾 ✧ 💙 ✦ 🐾 ✧ 💙</div>
+      </div>
+    </section>
+
+    <!-- CONTACTO Y UBICACIÓN -->
+    <section class="section section-alt" id="contacto" aria-labelledby="contacto-title">
+      <div class="section-header reveal">
+        <div class="section-tag">✉️ Estamos aquí</div>
+        <h2 class="section-title" id="contacto-title">Contáctanos</h2>
+        <p class="section-desc">Estamos para ayudarte con tus EcoBocados. ¡Será un gusto atenderte! 🐱💙</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card reveal">
+          <h3>🐾 Información de contacto</h3>
+          <div class="contact-line"><span class="c-icon">📱</span><a href="https://wa.me/59162793976" target="_blank" rel="noopener">WhatsApp: 62793976</a></div>
+          <div class="contact-line"><span class="c-icon">✉️</span><a href="mailto:nmollo909@gmail.com">nmollo909@gmail.com</a></div>
+          <div class="contact-line"><span class="c-icon">📍</span><span>Parque de la Unión Nacional, Oruro, Bolivia</span></div>
+          <p style="font-size:13px;color:var(--text-lt);font-weight:800;margin:16px 0 10px">Síguenos en nuestras redes:</p>
+          <div class="social-links">
+            <a class="social-btn btn-whatsapp" href="https://wa.me/59162793976" target="_blank" rel="noopener">💬 WhatsApp</a>
+            <a class="social-btn btn-instagram" href="https://www.instagram.com/ecobocado_miau/" target="_blank" rel="noopener">📸 Instagram</a>
+            <a class="social-btn btn-facebook" href="https://www.facebook.com/ecobocado_miau" target="_blank" rel="noopener">📘 Facebook</a>
+            <a class="social-btn btn-tiktok" href="https://www.tiktok.com/@ecobocado_miau" target="_blank" rel="noopener">🎵 TikTok</a>
+          </div>
+          <div class="checkout-card" style="margin-top:18px">
+            <h3>✉️ Enviar un mensaje</h3>
+            <form id="contactForm" onsubmit="submitContactForm(event)">
+              <div class="contact-form-group"><label for="contactName">Tu nombre</label><input class="contact-input" type="text" id="contactName" placeholder="¿Cómo te llamas?" required></div>
+              <div class="contact-form-group"><label for="contactPhone">Teléfono</label><input class="contact-input" type="tel" id="contactPhone" placeholder="Tu número de contacto"></div>
+              <div class="contact-form-group"><label for="contactMessage">Tu mensaje</label><textarea class="contact-textarea" id="contactMessage" placeholder="¿En qué podemos ayudarte?" required></textarea></div>
+              <button class="btn btn-sky" type="submit" style="width:100%;justify-content:center">💬 Enviar por WhatsApp</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="section-header" style="margin-top:34px">
+        <h2 class="section-title">¡Encuéntranos y visítanos!</h2>
+        <p class="section-desc">Te esperamos en Parque de la Unión Nacional, Oruro.</p>
+      </div>
+      <div class="visit-grid">
+        <div class="visit-card"><h3>📍 Nuestra ubicación</h3><p>Parque de la Unión Nacional, Oruro, Bolivia.</p>
+          <iframe class="map-frame" title="Mapa de EcoBocado en Oruro" loading="lazy" src="https://www.google.com/maps?q=Parque%20de%20la%20Uni%C3%B3n%20Nacional%2C%20Oruro%2C%20Bolivia&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <a class="btn btn-primary" href="https://maps.app.goo.gl/3FcQmZzYMQeweFxB8?g_st=ac" target="_blank" rel="noopener">🗺️ Abrir Google Maps</a>
+        </div>
+        <div class="hours-card"><h3>🕒 Nuestros horarios de atención</h3><ul class="hours-list">
+          <li><span>Lunes a viernes</span><span>9:00 a. m. – 9:00 p. m.</span></li>
+          <li><span>Sábados</span><span>10:00 a. m. – 7:00 p. m.</span></li>
+          <li><span>Domingos</span><span>10:00 a. m. – 2:00 p. m.</span></li>
+        </ul><p style="margin-top:16px;font-size:13px;color:var(--text-m)">🐱 ¡Nuestro equipo estará feliz de atenderte!</p></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer role="contentinfo">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <strong>EcoBocado 🌿</strong>
+        <p>Delicioso para ti, bueno para el planeta. Postres artesanales 100% comestibles con ingredientes naturales, desde Oruro para Bolivia. 💚</p>
+        <div class="footer-social">
+          <a href="https://wa.me/59162793976" aria-label="WhatsApp">💬</a>
+          <a href="https://www.instagram.com/ecobocado_miau/" target="_blank" rel="noopener" aria-label="Instagram">📸</a>
+          <a href="https://www.facebook.com/ecobocado_miau" target="_blank" rel="noopener" aria-label="Facebook">👍</a>
+          <a href="https://www.tiktok.com/@ecobocado_miau" target="_blank" rel="noopener" aria-label="TikTok">🎵</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="#inicio">🏠 Inicio</a></li>
+          <li><a href="#productos">🎂 Productos</a></li>
+          <li><a href="#galeria">📷 Galería</a></li>
+          <li><a href="#promociones">🎁 Promociones</a></li>
+          <li><a href="#nosotros">💚 Nosotros</a></li>
+          <li><a href="#contacto">✉️ Contacto</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Sabores</h4>
+        <ul>
+          <li><a href="#productos">🍌 Plátano</a></li>
+          <li><a href="#productos">🍎 Manzana</a></li>
+          <li><a href="#productos">🫐 Arándano</a></li>
+          <li><a href="#productos">🍓 Fresa</a></li>
+          <li><a href="#productos">🍑 Durazno</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#contacto">❓ Preguntas frecuentes</a></li>
+          <li><a href="#contacto">📋 Términos y condiciones</a></li>
+          <li><a href="#contacto">🔒 Política de privacidad</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>🌿 EcoBocado · Delicioso para ti, bueno para el planeta 💚</span>
+      <span>© 2025 EcoBocado. Todos los derechos reservados.</span>
+      <span>
+        <a href="#contacto">Preguntas frecuentes</a> ·
+        <a href="#contacto">Términos y condiciones</a> ·
+        <a href="#contacto">Política de privacidad</a>
+      </span>
+    </div>
+  </footer>
+
+  <!-- TOAST CARRITO MEJORADO -->
+  <div class="cart-toast" id="cartToast" role="status" aria-live="polite">
+    <span class="ct-emoji">🐾</span>
+    <div class="ct-body">
+      <strong>¡Miauuu! Tu EcoBocado se agregó</strong>
+      <span id="cartToastMsg">al carrito con éxito 🛒💙</span>
+    </div>
+  </div>
+
+  <!-- TOAST GENERAL -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-icon" id="toastIcon">🛒</span>
+    <span id="toastMsg">Producto agregado</span>
+  </div>
+
+  <!-- BOTÓN FAB CARRITO -->
+  <button class="cart-fab" id="cartFab" aria-label="Ver carrito" onclick="openCartPanel()">
+    🛒
+    <span class="cart-fab-badge" id="cartFabBadge">0</span>
+  </button>
+
+  <!-- BACK TO TOP -->
+  <button class="back-top" id="backTop" aria-label="Volver arriba"
+          onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <!-- PANEL LATERAL DEL CARRITO -->
+  <div class="cart-panel-overlay" id="cartOverlay" onclick="closeCartPanel()"></div>
+  <div class="cart-panel" id="cartPanel" role="dialog" aria-modal="true" aria-label="Carrito de compras">
+    <div class="cart-panel-header">
+      <h2>🛒 Tu carrito <span id="cartPanelCount" style="font-size:14px;opacity:.8;font-weight:700;"></span></h2>
+      <button class="cart-close-btn" onclick="closeCartPanel()" aria-label="Cerrar carrito">✕</button>
+    </div>
+    <div class="cart-items-list" id="cartItemsList">
+      <div class="cart-empty-msg" id="cartEmptyMsg">
+        <span class="ce-emoji">🐱</span>
+        <p>Tu carrito está vacío.<br>¡Agrega tus EcoBocados favoritos!</p>
+      </div>
+    </div>
+    <div class="cart-panel-footer" id="cartPanelFooter" style="display:none;">
+      <div class="cart-total-row">
+        <span class="cart-total-label">Total a pagar</span>
+        <span class="cart-total-price" id="cartTotalPrice">Bs 0</span>
+      </div>
+      <button class="cart-checkout-btn" onclick="openCheckout()">🧾 Continuar con mi pedido</button>
+      <button class="cart-whatsapp-btn" onclick="sendCartWhatsApp()">💬 Consultar por WhatsApp</button>
+      <button class="cart-clear-btn" onclick="clearCart()">🗑️ Vaciar carrito</button>
+    </div>
+  </div>
+
+  <!-- FORMULARIO DE PEDIDO -->
+  <div class="account-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="account-box" style="width:min(650px,100%);max-height:92vh;overflow:auto">
+      <button type="button" onclick="closeCheckout()" style="float:right;border:0;background:#eaf8ff;border-radius:50%;width:34px;height:34px;cursor:pointer" aria-label="Cerrar">✕</button>
+      <h2 id="checkoutTitle" style="font-family:var(--font-t);color:var(--azul-dark)">🧾 Finalizar pedido</h2>
+      <p style="color:var(--text-m);font-size:13px">Completa tus datos. Puedes comprar como invitado; no necesitas registrarte.</p>
+      <form id="checkoutForm" onsubmit="submitOrder(event)">
+        <div class="checkout-grid">
+          <div class="checkout-field"><label for="orderName">Nombre completo</label><input id="orderName" required autocomplete="name"></div>
+          <div class="checkout-field"><label for="orderPhone">Teléfono</label><input id="orderPhone" type="tel" required autocomplete="tel"></div>
+          <div class="checkout-field checkout-wide"><label>Modalidad de entrega</label>
+            <div class="payment-choice delivery-choice">
+              <label><input type="radio" name="deliveryChoice" value="Recojo en el local" checked onchange="setDeliveryMode(this.value)"> 🏡 RECOGER EN EL PUNTO DE VENTA</label>
+              <label><input type="radio" name="deliveryChoice" value="Delivery en Oruro" onchange="setDeliveryMode(this.value)"> 🛵 PEDIR POR DELIVERY</label>
+            </div>
+            <select id="deliveryMode" required hidden aria-hidden="true"><option value="Recojo en el local">Recojo en el local</option><option value="Delivery en Oruro">Delivery en Oruro</option></select>
+          </div>
+          <div class="checkout-field checkout-wide" id="addressField" style="display:none">
+            <label for="orderAddress">📍 Ubicación o dirección exacta</label>
+            <input id="orderAddress" placeholder="Calle, número, zona y ciudad" autocomplete="street-address">
+            <label for="orderReference" style="margin-top:10px">🧭 Referencia para encontrar tu domicilio</label>
+            <input id="orderReference" placeholder="Ej.: casa de dos pisos, frente a la plaza...">
+            <label for="deliveryPhone" style="margin-top:10px">📱 Número de contacto para la entrega</label>
+            <input id="deliveryPhone" type="tel" placeholder="Número al que podamos llamarte" autocomplete="tel">
+            <div class="delivery-map-card">
+              <strong>🗺️ Ruta de referencia</strong>
+              <p>Origen: Parque de la Unión Nacional, Oruro, Bolivia. El destino aparecerá cuando escribas tu dirección.</p>
+              <iframe id="deliveryMap" title="Mapa de origen y destino del delivery" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?output=embed&q=Parque%20de%20la%20Uni%C3%B3n%20Nacional%2C%20Oruro%2C%20Bolivia"></iframe>
+              <a id="deliveryRouteLink" href="https://www.google.com/maps/dir/?api=1&origin=Parque%20de%20la%20Uni%C3%B3n%20Nacional%2C%20Oruro%2C%20Bolivia" target="_blank" rel="noopener">Abrir ruta en Google Maps ↗</a>
+              <p class="delivery-confirm-note">La distancia, el tiempo de llegada y el costo se confirmarán según la ruta y la zona antes de aceptar el pedido. Esta página no dispone de una API de rutas configurada.</p>
+            </div>
+          </div>
+          <div class="checkout-field checkout-wide"><label>Método de pago</label><div class="payment-choice"><label><input type="radio" name="paymentMethod" value="QR" checked onchange="toggleQR()"> Pagar con QR</label><label><input type="radio" name="paymentMethod" value="Consultar otras formas de pago" onchange="toggleQR()"> Consultar otras formas de pago</label></div>
+            <div class="qr-box" id="qrBox"><strong>Escanea el código QR para pagar</strong><img src="images/elcodqr.jpg" alt="Código QR de pago EcoBocado" onerror="this.style.display='none';document.getElementById('qrMissing').style.display='block'"><p id="qrMissing" style="display:none;color:#a33;font-weight:800">No se encontró images/elcodqr.jpg. Coloca el archivo con ese nombre en la carpeta images.</p><p>Importe de productos: <strong id="qrAmount">Bs 0</strong></p><p style="font-size:12px">Si eliges delivery, el costo se confirmará según tu zona antes de completar el pago.</p><label style="display:block;margin-top:10px"><input type="checkbox" id="paymentSent"> Ya realicé el pago y deseo enviar el comprobante para revisión</label><div class="checkout-field"><label for="paymentProof">Comprobante (imagen o PDF, opcional)</label><input id="paymentProof" type="file" accept="image/*,.pdf"></div><p style="font-size:12px">El pago quedará pendiente de revisión; esta página no verifica operaciones bancarias automáticamente.</p></div>
+          </div>
+          <div class="checkout-field checkout-wide"><label for="orderNotes">Indicaciones adicionales (opcional)</label><textarea id="orderNotes" rows="2" placeholder="Detalles para preparar o entregar tu pedido"></textarea></div>
+        </div>
+        <p id="deliveryNotice" style="font-size:13px;color:#875b00;margin:8px 0">El costo del delivery, la distancia y el tiempo estimado se confirmarán según tu zona antes de aceptar el pedido.</p>
+        <button class="cart-checkout-btn" type="submit">✅ Confirmar y generar resumen</button>
+      </form>
+      <div class="order-result" id="orderResult" aria-live="polite"></div>
+    </div>
+  </div>
+  <!-- CUENTA OPCIONAL: no se guardan contraseñas en el navegador -->
+  <div class="account-modal" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+    <div class="account-box"><button type="button" onclick="closeAccountModal()" style="float:right;border:0;background:#eaf8ff;border-radius:50%;width:34px;height:34px;cursor:pointer" aria-label="Cerrar">✕</button>
+      <h2 id="accountTitle" style="font-family:var(--font-t);color:var(--azul-dark)">👤 Mi cuenta EcoBocado</h2>
+      <p style="margin:12px 0">Puedes realizar tu compra como invitado sin registrarte.</p>
+      <p style="font-size:13px;color:var(--text-m)">El registro e inicio de sesión requieren un servidor seguro para guardar cuentas y proteger contraseñas. Esta versión no almacena contraseñas ni finge crear cuentas.</p>
+      <button class="cart-checkout-btn" onclick="closeAccountModal();openCartPanel()">🛒 Continuar como invitado</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       JAVASCRIPT
+  ══════════════════════════════════════════════ -->
+  <script>
+  'use strict';
+
+  /* ════════════════════════════════════════════════
+     CARRITO — VERSIÓN MEJORADA CON PANEL
+  ════════════════════════════════════════════════ */
+  let cart = [];
+  try { cart = JSON.parse(localStorage.getItem('ecobocado_cart') || '[]'); } catch (_) { cart = []; }
+
+  /* Emojis por sabor para el panel */
+  const flavorEmoji = { Plátano:'🍌', Manzana:'🍎', Arándano:'🫐', Fresa:'🍓', Durazno:'🍑', Toppings:'🍫' };
+
+  function getItemEmoji(name) {
+    for (const [k,v] of Object.entries(flavorEmoji)) {
+      if (name.includes(k)) return v;
+    }
+    return '🎂';
+  }
+
+  function showToast(msg, icon='🛒') {
+    const t = document.getElementById('toast');
+    document.getElementById('toastMsg').textContent  = msg;
+    document.getElementById('toastIcon').textContent = icon;
+    t.classList.add('show');
+    clearTimeout(window._tt);
+    window._tt = setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  function showCartToast(name) {
+    const ct  = document.getElementById('cartToast');
+    const msg = document.getElementById('cartToastMsg');
+    msg.textContent = name + ' — al carrito con éxito 🛒💙';
+    ct.classList.add('show');
+    clearTimeout(window._ctt);
+    window._ctt = setTimeout(() => ct.classList.remove('show'), 3000);
+  }
+
+  function addToCart(name, price) {
+    const ex = cart.find(i => i.name === name);
+    if (ex) ex.qty++;
+    else     cart.push({ name, price, qty: 1 });
+    updateCartUI();
+    showCartToast(name);
+  }
+
+  function changeQty(name, delta) {
+    const item = cart.find(i => i.name === name);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) cart = cart.filter(i => i.name !== name);
+    updateCartUI();
+  }
+
+  function removeItem(name) {
+    cart = cart.filter(i => i.name !== name);
+    updateCartUI();
+  }
+
+  function clearCart() {
+    cart = [];
+    updateCartUI();
+    showToast('Carrito vaciado 🗑️','🗑️');
+  }
+
+  function updateCartUI() {
+    try { localStorage.setItem('ecobocado_cart', JSON.stringify(cart)); } catch (_) {}
+    const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
+    const count = cart.reduce((s,i) => s + i.qty, 0);
+
+    /* Badge header */
+    const hb = document.getElementById('cartBadge');
+    hb.textContent  = count;
+    hb.style.display = count > 0 ? 'flex' : 'none';
+
+    /* Badge FAB */
+    const fb = document.getElementById('cartFabBadge');
+    fb.textContent   = count;
+    fb.style.display = count > 0 ? 'flex' : 'none';
+
+    /* Contador panel */
+    const pc = document.getElementById('cartPanelCount');
+    if (pc) pc.textContent = count > 0 ? '(' + count + ' productos)' : '';
+
+    /* Lista de items */
+    const list   = document.getElementById('cartItemsList');
+    const empty  = document.getElementById('cartEmptyMsg');
+    const footer = document.getElementById('cartPanelFooter');
+    const totalEl= document.getElementById('cartTotalPrice');
+
+    if (cart.length === 0) {
+      if (empty)  empty.style.display  = 'block';
+      if (footer) footer.style.display = 'none';
+      if (list)   { list.innerHTML = ''; list.appendChild(empty); }
+    } else {
+      if (empty)  empty.style.display  = 'none';
+      if (footer) footer.style.display = 'block';
+      if (totalEl) totalEl.textContent = 'Bs ' + total;
+
+      /* Render items */
+      list.innerHTML = '';
+      cart.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        const detailParts = item.name.split(' ');
+        div.innerHTML = `
+          <div class="cart-item-emoji">${getItemEmoji(item.name)}</div>
+          <div class="cart-item-info">
+            <span class="cart-item-name">${item.name}</span>
+            <span class="cart-item-detail">Bs ${item.price} c/u · Subtotal: <b>Bs ${item.price * item.qty}</b></span>
+            <div class="cart-item-controls">
+              <button class="qty-btn" onclick="changeQty('${item.name.replace(/'/g,"\\'")}', -1)" aria-label="Disminuir">−</button>
+              <span class="qty-num">${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty('${item.name.replace(/'/g,"\\'")}', 1)" aria-label="Aumentar">+</button>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+            <span class="cart-item-price">Bs ${item.price * item.qty}</span>
+            <button class="cart-item-delete" onclick="removeItem('${item.name.replace(/'/g,"\\'")}')">🗑️</button>
+          </div>`;
+        list.appendChild(div);
+      });
+    }
+  }
+
+  function openCartPanel() {
+    document.getElementById('cartPanel').classList.add('open');
+    document.getElementById('cartOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCartPanel() {
+    document.getElementById('cartPanel').classList.remove('open');
+    document.getElementById('cartOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function goToCart() { openCartPanel(); }
+
+  function sendCartWhatsApp() {
+    if (!cart.length) return;
+    const lines = cart.map(i => '• ' + i.name + ' x' + i.qty + ' = Bs ' + i.price * i.qty);
+    const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
+    const msg   = ['¡Hola EcoBocado! 🌿 Quisiera realizar este pedido:','', ...lines,
+                   '','Total: Bs ' + total,'','Mi nombre es: ','Mi dirección en Oruro: '].join('\n');
+    window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  }
+
+  /* addCustomToCart kept for backward compat */
+  function addCustomToCart() { addPersToCart(); }
+
+  /* ════════════════════════════════════════════════
+     RESEÑAS — con localStorage
+  ════════════════════════════════════════════════ */
+  let reviewStars     = 0;
+  const catStarsState = { sabor: 0, presentacion: 0, experiencia: 0 };
+
+  function setStars(n) {
+    reviewStars = n;
+    document.querySelectorAll('#starSelector .star-btn').forEach((b,i) => {
+      b.classList.toggle('active', i < n);
+    });
+  }
+
+  function setCatStars(cat, n) {
+    catStarsState[cat] = n;
+    document.querySelectorAll(`.cat-star-btn[data-cat="${cat}"]`).forEach((b,i) => {
+      b.classList.toggle('active', i < n);
+    });
+  }
+
+  function starsHTML(n) {
+    return '⭐'.repeat(n) + '☆'.repeat(5 - n);
+  }
+
+  function loadReviews() {
+    try { return JSON.parse(localStorage.getItem('eb_reviews') || '[]'); }
+    catch { return []; }
+  }
+
+  function saveReviews(arr) {
+    try { localStorage.setItem('eb_reviews', JSON.stringify(arr)); } catch {}
+  }
+
+  function renderReviews() {
+    const reviews  = loadReviews();
+    const list     = document.getElementById('reviewsList');
+    const empty    = document.getElementById('reviewsEmpty');
+    const avgEl    = document.getElementById('avgNum');
+    const avgStEl  = document.getElementById('avgStars');
+    const countEl  = document.getElementById('reviewsCount');
+
+    /* Actualizar promedio */
+    if (reviews.length > 0) {
+      const avg = reviews.reduce((s,r) => s + r.stars, 0) / reviews.length;
+      avgEl.textContent  = avg.toFixed(1);
+      avgStEl.textContent= starsHTML(Math.round(avg));
+      countEl.textContent= reviews.length + ' reseña' + (reviews.length !== 1 ? 's' : '');
+    } else {
+      avgEl.textContent  = '—';
+      avgStEl.textContent= '☆☆☆☆☆';
+      countEl.textContent= 'Sé el primero en dejar tu opinión 🐱';
+    }
+
+    /* Renderizar lista */
+    list.innerHTML = '';
+
+    if (reviews.length === 0) {
+      list.appendChild(document.getElementById('reviewsEmpty') || (() => {
+        const d = document.createElement('div');
+        d.id = 'reviewsEmpty'; d.className = 'reviews-empty';
+        d.innerHTML = '<span class="empty-emoji">🐱</span><p>Aún no hay reseñas.</p>';
+        return d;
+      })());
+      return;
+    }
+
+    reviews.slice().reverse().forEach(r => {
+      const div = document.createElement('div');
+      div.className = 'review-card';
+      const initial = (r.name || '?')[0].toUpperCase();
+      div.innerHTML = `
+        <div class="review-card-header">
+          <div class="review-author">
+            <div class="review-avatar">${initial}</div>
+            <div class="review-name-info">
+              <strong>${r.name || 'Cliente anónimo'}</strong>
+              <span>${r.sabor ? 'Probó: ' + r.sabor + ' · ' : ''}${r.date}</span>
+            </div>
+          </div>
+          <div class="review-rating">${starsHTML(r.stars)}</div>
+        </div>
+        <p class="review-text">${r.text}</p>
+        <div class="review-cats-display">
+          ${r.catSabor      ? `<span class="review-cat-pill">🍓 Sabor ${r.catSabor}★</span>` : ''}
+          ${r.catPresentacion ? `<span class="review-cat-pill">🎨 Presentación ${r.catPresentacion}★</span>` : ''}
+          ${r.catExperiencia  ? `<span class="review-cat-pill">💚 Experiencia ${r.catExperiencia}★</span>` : ''}
+        </div>`;
+      list.appendChild(div);
+    });
+  }
+
+  function submitReview() {
+    const name  = document.getElementById('reviewName').value.trim();
+    const sabor = document.getElementById('reviewSabor').value.trim();
+    const text  = document.getElementById('reviewText').value.trim();
+
+    if (!text || reviewStars === 0) {
+      showToast('Escribe tu opinión y elige al menos 1 estrella ⭐','⭐');
+      return;
+    }
+
+    const review = {
+      name:            name || 'Cliente anónimo',
+      sabor,
+      stars:           reviewStars,
+      catSabor:        catStarsState.sabor,
+      catPresentacion: catStarsState.presentacion,
+      catExperiencia:  catStarsState.experiencia,
+      text,
+      date:            new Date().toLocaleDateString('es-BO', { year:'numeric', month:'short', day:'numeric' }),
+    };
+
+    const reviews = loadReviews();
+    reviews.push(review);
+    saveReviews(reviews);
+    renderReviews();
+
+    /* Reset form */
+    document.getElementById('reviewName').value  = '';
+    document.getElementById('reviewSabor').value = '';
+    document.getElementById('reviewText').value  = '';
+    reviewStars = 0;
+    catStarsState.sabor = catStarsState.presentacion = catStarsState.experiencia = 0;
+    document.querySelectorAll('.star-btn, .cat-star-btn').forEach(b => b.classList.remove('active'));
+
+    showToast('¡Gracias por tu reseña! 🐾💙','⭐');
+  }
+
+  /* Cargar reseñas al iniciar */
+  renderReviews();
+
+  /* ════════════════════════════════════════════════
+     PRODUCTOS — SELECTOR DE TAMAÑO POR TARJETA
+  ════════════════════════════════════════════════ */
+
+  // Estado de cada producto: tamaño seleccionado
+  const productState = {
+    platano:  { size: 'Mediano', price: 15 },
+    manzana:  { size: 'Mediano', price: 15 },
+    arandano: { size: 'Mediano', price: 15 },
+    fresa:    { size: 'Mediano', price: 15 },
+    durazno:  { size: 'Mediano', price: 15 },
+  };
+
+  function selectSize(btn, productId) {
+    // Deseleccionar hermanos
+    btn.closest('.product-size-row').querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    // Guardar estado
+    const price = parseInt(btn.dataset.price);
+    const size  = btn.dataset.size;
+    productState[productId] = { size, price };
+    // Actualizar precio visible
+    const el = document.getElementById('price-' + productId);
+    if (el) el.innerHTML = 'Bs ' + price + ' <small>' + size + '</small>';
+    // Recalcular toppings si están abiertos
+    calcToppingsTotal();
+  }
+
+  function addProductToCart(productId) {
+    const names = { platano:'Plátano', manzana:'Manzana', arandano:'Arándano', fresa:'Fresa', durazno:'Durazno' };
+    const st    = productState[productId];
+    const name  = 'EcoBocado ' + names[productId] + ' ' + st.size;
+    addToCart(name, st.price);
+  }
+
+  /* ── Personalizer con total en vivo ── */
+  function updatePersTotal() {
+    const price = parseInt(document.getElementById('persTamano').value);
+    document.getElementById('persTotalVal').textContent = 'Bs ' + price;
+  }
+
+  function addPersToCart() {
+    const sabor  = document.getElementById('persSabor').value;
+    const tEl    = document.getElementById('persTamano');
+    const size   = tEl.options[tEl.selectedIndex].text.split('–')[0].trim();
+    const price  = parseInt(tEl.value);
+    addToCart('EcoBocado ' + sabor + ' ' + size, price);
+  }
+
+  /* ════════════════════════════════════════════════
+     TOPPINGS
+  ════════════════════════════════════════════════ */
+
+  const TOPPINGS = [
+    { id:'choco',     emoji:'🍫', name:'Chispas de chocolate',       price:1 },
+    { id:'grageas',   emoji:'🌈', name:'Grageas de colores',          price:1 },
+    { id:'chisp-col', emoji:'🔵', name:'Chispas redondas de colores', price:1 },
+    { id:'choco-b',   emoji:'🤍', name:'Chispas de chocolate blanco', price:2 },
+    { id:'oreo',      emoji:'🖤', name:'Oreo triturada',              price:2 },
+    { id:'coco',      emoji:'🥥', name:'Coco rallado',                price:2 },
+    { id:'gomitas',   emoji:'🍬', name:'Gomitas dulces',              price:2 },
+    { id:'mani',      emoji:'🥜', name:'Maní triturado',              price:2 },
+    { id:'s-choco',   emoji:'🍯', name:'Salsa de chocolate',          price:2 },
+    { id:'caramelo',  emoji:'🍮', name:'Salsa de caramelo',           price:2 },
+    { id:'jalea',     emoji:'🍇', name:'Jalea de frutas',             price:3 },
+    { id:'manjar',    emoji:'🌟', name:'Manjar',                      price:3 },
+    { id:'frutillas', emoji:'🍓', name:'Frutillas adicionales',       price:3 },
+    { id:'trozos',    emoji:'🍫', name:'Trozos de chocolate',         price:4 },
+  ];
+
+  let selectedToppings = new Set();
+
+  // Renderizar toppings al cargar
+  function renderToppings() {
+    const grid = document.getElementById('toppingsGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    TOPPINGS.forEach(t => {
+      const div = document.createElement('div');
+      div.className = 'topping-item';
+      div.dataset.id = t.id;
+      div.innerHTML = `
+        <div class="topping-check" id="chk-${t.id}"></div>
+        <span class="topping-emoji">${t.emoji}</span>
+        <div class="topping-info">
+          <span class="topping-name">${t.name}</span>
+          <span class="topping-price">+ Bs ${t.price}</span>
+        </div>`;
+      div.addEventListener('click', () => toggleTopping(t.id, div));
+      grid.appendChild(div);
+    });
+    calcToppingsTotal();
+  }
+
+  function toggleTopping(id, el) {
+    if (selectedToppings.has(id)) {
+      selectedToppings.delete(id);
+      el.classList.remove('selected');
+      el.querySelector('.topping-check').textContent = '';
+    } else {
+      selectedToppings.add(id);
+      el.classList.add('selected');
+      el.querySelector('.topping-check').textContent = '✓';
+    }
+    calcToppingsTotal();
+  }
+
+  function calcToppingsTotal() {
+    const toppingSum = [...selectedToppings].reduce((s, id) => {
+      const t = TOPPINGS.find(t => t.id === id);
+      return s + (t ? t.price : 0);
+    }, 0);
+    // Mostrar solo suma de toppings en el resumen
+    const el = document.getElementById('toppingsTotalDisplay');
+    if (el) el.textContent = 'Bs ' + toppingSum + (toppingSum > 0 ? ' en toppings' : ' — ninguno seleccionado');
+  }
+
+  function toggleToppings() {
+    const panel  = document.getElementById('toppingsPanel');
+    const arrow  = document.getElementById('toppingsArrow');
+    const toggle = panel.previousElementSibling;
+    const isOpen = panel.classList.toggle('open');
+    arrow.classList.toggle('open', isOpen);
+    toggle.setAttribute('aria-expanded', isOpen);
+    if (isOpen && !document.getElementById('toppingsGrid').children.length) renderToppings();
+  }
+
+  function addToppingsToCart() {
+    if (!selectedToppings.size) { showToast('Selecciona al menos un topping 🍫', '🍫'); return; }
+    const names = [...selectedToppings].map(id => TOPPINGS.find(t => t.id === id).name);
+    const total = [...selectedToppings].reduce((s, id) => s + TOPPINGS.find(t => t.id === id).price, 0);
+    addToCart('Toppings: ' + names.join(', '), total);
+    // Resetear
+    selectedToppings.clear();
+    document.querySelectorAll('.topping-item').forEach(el => {
+      el.classList.remove('selected');
+      el.querySelector('.topping-check').textContent = '';
+    });
+    calcToppingsTotal();
+  }
+
+  /* ── BUSCADOR ── */
+  function doSearch() {
+    const q = document.getElementById('searchInput').value.trim().toLowerCase();
+    if (!q) return;
+    const map = { platano:'#productos', plátano:'#productos', manzana:'#productos',
+                  arandano:'#productos', arándano:'#productos', fresa:'#productos', durazno:'#productos',
+                  mini:'#tamanos', original:'#tamanos', especial:'#tamanos',
+                  promo:'#promociones', galería:'#galeria', galeria:'#galeria',
+                  nosotros:'#nosotros', contacto:'#contacto' };
+    const k = Object.keys(map).find(k => q.includes(k));
+    if (k) document.querySelector(map[k]).scrollIntoView({ behavior:'smooth' });
+    else   showToast('Busca por sabor, tamaño o sección 🔍','🔍');
+  }
+  document.getElementById('searchInput').addEventListener('keydown', e => { if(e.key==='Enter') doSearch(); });
+
+  /* ── PEDIDOS Y PAGOS ── */
+  const ECO_DELIVERY_FEE_BS = null; // Configura aquí una tarifa validada, o deja null para confirmarla por zona.
+  const ECO_ORIGIN = 'Parque de la Unión Nacional, Oruro, Bolivia';
+  const money = value => 'Bs ' + (Number(value)||0).toFixed(2).replace(/\.00$/,'').replace(/(\.\d)0$/,'$1');
+
+  function openCheckout() {
+    if (!cart.length) { showToast('Tu carrito está vacío','🛒'); return; }
+    closeCartPanel();
+    document.getElementById('checkoutModal').classList.add('open');
+    document.getElementById('checkoutForm').style.display='grid';
+    document.getElementById('orderResult').style.display='none';
+    document.getElementById('qrAmount').textContent = money(cart.reduce((s,i)=>s+Number(i.price||0)*Number(i.qty||0),0));
+    toggleDeliveryAddress(); toggleQR();
+  }
+  function closeCheckout() { document.getElementById('checkoutModal').classList.remove('open'); }
+  function setDeliveryMode(value) {
+    document.getElementById('deliveryMode').value = value;
+    toggleDeliveryAddress();
+  }
+  function toggleDeliveryAddress() {
+    const delivery = document.getElementById('deliveryMode').value === 'Delivery en Oruro';
+    document.getElementById('addressField').style.display = delivery ? 'flex' : 'none';
+    document.getElementById('orderAddress').required = delivery;
+    document.getElementById('orderReference').required = delivery;
+    document.getElementById('deliveryPhone').required = delivery;
+    document.getElementById('deliveryNotice').style.display = delivery ? 'block' : 'none';
+    if (delivery) updateDeliveryMap();
+  }
+  function updateDeliveryMap() {
+    const destination = document.getElementById('orderAddress').value.trim();
+    const map = document.getElementById('deliveryMap');
+    const link = document.getElementById('deliveryRouteLink');
+    if (!destination) return;
+    const encodedOrigin = encodeURIComponent(ECO_ORIGIN);
+    const encodedDestination = encodeURIComponent(destination + ', Oruro, Bolivia');
+    map.src = 'https://www.google.com/maps?output=embed&saddr=' + encodedOrigin + '&daddr=' + encodedDestination;
+    link.href = 'https://www.google.com/maps/dir/?api=1&origin=' + encodedOrigin + '&destination=' + encodedDestination + '&travelmode=driving';
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const address = document.getElementById('orderAddress');
+    if (address) address.addEventListener('input', updateDeliveryMap);
+  });
+  function toggleQR() {
+    const qr = document.querySelector('input[name="paymentMethod"]:checked')?.value === 'QR';
+    document.getElementById('qrBox').style.display = qr ? 'block' : 'none';
+  }
+  function extraDetails(item) {
+    const fields = [
+      ['Sabor','flavor'],['Tamaño','size'],['Ingredientes adicionales','ingredients'],
+      ['Toppings','toppings'],['Extras','extras'],['Personalización','customization'],
+      ['Opciones seleccionadas','options'],['Opciones seleccionadas','selectedOptions'],
+      ['Ingredientes','ingredients'],['Adicionales','additions'],['Variante','variant']
+    ];
+    const out=[];
+    fields.forEach(([label,key]) => {
+      const value=item[key];
+      if (Array.isArray(value) && value.length) out.push(label+': '+value.join(', '));
+      else if (value !== undefined && value !== null && value !== '') out.push(label+': '+value);
+    });
+    return out;
+  }
+  function submitOrder(e) {
+    e.preventDefault();
+    if (!cart.length) return;
+    const subtotal = cart.reduce((s,i)=>s+Number(i.price||0)*Number(i.qty||0),0);
+    const reference = 'ECO-' + new Date().toISOString().replace(/[-:TZ.]/g,'').slice(2,12) + '-' + Math.floor(100+Math.random()*900);
+    const name = document.getElementById('orderName').value.trim();
+    const phone = document.getElementById('orderPhone').value.trim();
+    const mode = document.getElementById('deliveryMode').value;
+    const address = document.getElementById('orderAddress').value.trim();
+    const addressRef = document.getElementById('orderReference').value.trim();
+    const deliveryPhone = document.getElementById('deliveryPhone').value.trim();
+    const payment = document.querySelector('input[name="paymentMethod"]:checked').value;
+    const sent = document.getElementById('paymentSent').checked;
+    const notes = document.getElementById('orderNotes').value.trim();
+    const delivery = mode === 'Delivery en Oruro';
+    const deliveryFee = delivery ? ECO_DELIVERY_FEE_BS : 0;
+    const total = delivery && deliveryFee === null ? null : subtotal + (deliveryFee || 0);
+    const lines = cart.map((item,index)=>{
+      const qty=Number(item.qty||0), price=Number(item.price||0), lineTotal=qty*price;
+      const details=extraDetails(item);
+      return (index+1)+'. '+(item.name||'Producto')+'\n   Cantidad: '+qty+'\n   Precio individual: '+money(price)+'\n   Subtotal: '+money(lineTotal)+(details.length?'\n   '+details.join('\n   '):'');
+    });
+    const deliveryLines = delivery ? [
+      'Modalidad: PEDIR POR DELIVERY', 'Dirección: '+address,
+      'Referencia: '+addressRef, 'Contacto para entrega: '+deliveryPhone,
+      'Punto de salida: '+ECO_ORIGIN,
+      'Distancia: pendiente de cálculo/confirmación de ruta',
+      'Tiempo estimado: se confirmará antes de aceptar el pedido',
+      'Costo de delivery: '+(deliveryFee===null?'pendiente de confirmación según zona':money(deliveryFee))
+    ] : ['Modalidad: RECOJO EN EL PUNTO DE VENTA', 'Punto de recojo: '+ECO_ORIGIN, 'Costo de delivery: Bs 0'];
+    const totalLines = delivery && deliveryFee===null
+      ? ['Subtotal de productos: '+money(subtotal),'Total final: pendiente de confirmar (subtotal '+money(subtotal)+' + delivery por confirmar)']
+      : ['Subtotal de productos: '+money(subtotal),'Costo de delivery: '+money(deliveryFee||0),'TOTAL FINAL: '+money(total)];
+    const summary = [
+      '¡Holaaa, '+name+'! 💙🐾',
+      '¡Gracias por elegir EcoBocado! Nos alegra preparar algo delicioso especialmente para ti. 🍪🍫✨',
+      '', 'Te compartimos el resumen de tu pedido:', 'Referencia: '+reference,
+      'Nombre: '+name, 'Teléfono: '+phone, '', '🧁 DETALLE DE TU PEDIDO', ...lines,
+      '', '📍 ENTREGA', ...deliveryLines, '', '💰 RESUMEN DE IMPORTES', ...totalLines,
+      '💳 Método de pago: '+payment,
+      payment==='QR' ? (sent?'Pago declarado por el cliente: comprobante pendiente de revisión':'Estado del pago: pendiente de confirmación') : 'Estado del pago: pendiente de coordinación',
+      notes ? '📝 Indicaciones especiales: '+notes : '📝 Indicaciones especiales: ninguna',
+      '', '¡Tu pedido es muy importante para nosotros! En breve nos pondremos en contacto para confirmar los detalles.',
+      'Gracias por ser parte de EcoBocado, donde cada bocado tiene algo especial. 💙🐱'
+    ].join('\n');
+    const order = {reference,name,phone,mode,address,addressRef,deliveryPhone,payment,sent,notes,items:cart.map(i=>({...i})),subtotal,deliveryFee,total,status:'Pendiente de confirmación',createdAt:new Date().toISOString()};
+    try { const orders=JSON.parse(localStorage.getItem('ecobocado_orders')||'[]'); orders.push(order); localStorage.setItem('ecobocado_orders',JSON.stringify(orders)); } catch (_) {}
+    const result=document.getElementById('orderResult');
+    result.textContent=summary+'\n\nEl pedido queda pendiente de confirmación. '+(delivery?'La tarifa, distancia y tiempo del delivery se confirmarán antes de aceptar el pedido. ':'');
+    result.style.display='block';
+    const actions=document.createElement('div'); actions.style.marginTop='12px';
+    const copy=document.createElement('button'); copy.className='btn btn-primary'; copy.type='button'; copy.textContent='📋 Copiar resumen'; copy.onclick=()=>{ if(navigator.clipboard) navigator.clipboard.writeText(summary).then(()=>showToast('Resumen copiado','📋')); else showToast('Copia el resumen manualmente','📋'); };
+    const wa=document.createElement('a'); wa.className='btn btn-sky'; wa.style.marginLeft='8px'; wa.href='https://wa.me/59162793976?text='+encodeURIComponent(summary); wa.target='_blank'; wa.rel='noopener'; wa.textContent='💬 Enviar pedido por WhatsApp';
+    actions.append(copy,wa); result.appendChild(actions);
+    cart=[]; updateCartUI();
+    document.getElementById('checkoutForm').style.display='none';
+  }
+  function openAccountModal(){document.getElementById('accountModal').classList.add('open');}
+  function closeAccountModal(){document.getElementById('accountModal').classList.remove('open');}
+
+  /* ── CONTACTO ── */
+  function submitContactForm(e) {
+    e.preventDefault();
+    const name  = document.getElementById('contactName').value.trim();
+    const phone = document.getElementById('contactPhone').value.trim();
+    const msg   = document.getElementById('contactMessage').value.trim();
+    const text  = ['¡Hola EcoBocado! 🌿 Me contacto desde la página web.','',
+                   'Nombre: ' + name, phone ? 'Teléfono: ' + phone : '',
+                   '','Mensaje: ' + msg].filter(Boolean).join('\n');
+    window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    showToast('Se abrió WhatsApp para enviar tu mensaje 💚','💬');
+    e.target.reset();
+  }
+
+  /* ── MENÚ ── */
+  function toggleMenu() {
+    const nav  = document.getElementById('mainNav');
+    const btn  = document.getElementById('hamburgerBtn');
+    const open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  }
+  document.querySelectorAll('.main-nav a').forEach(a => {
+    a.addEventListener('click', () => {
+      document.getElementById('mainNav').classList.remove('open');
+      document.getElementById('hamburgerBtn').setAttribute('aria-expanded','false');
+    });
+  });
+
+  /* ── NAV ACTIVO ── */
+  document.querySelectorAll('section[id]').forEach(s => {
+    new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting)
+          document.querySelectorAll('.main-nav a').forEach(l => {
+            l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id);
+          });
+      });
+    }, { rootMargin:'-40% 0px -55% 0px' }).observe(s);
+  });
+
+  /* ── REVEAL ── */
+  const revObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); revObs.unobserve(e.target); }});
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+
+  /* ── BACK TO TOP ── */
+  window.addEventListener('scroll', () => {
+    document.getElementById('backTop').classList.toggle('visible', window.scrollY > 400);
+  }, { passive: true });
+
+  /* ════════════════════════════════════════════════
+     GATITO CHEF — BIENVENIDA INTERACTIVA + VOZ
+  ════════════════════════════════════════════════ */
+  const MENSAJE_VOZ =
+    '¡Miauuu! ¡Hola! Te doy la bienvenida a EcoBocado. ' +
+    'Aquí encontrarás postres deliciosos y diferentes, ' +
+    'con recipientes y cucharas que también puedes disfrutar. ' +
+    'Elige tu sabor favorito y crea una experiencia dulce. ' +
+    '¡Estoy feliz de recibirte!';
+
+  const MENSAJES_DISPLAY = [
+    { emoji:'😸', titulo:'¡Bienvenido a EcoBocado! 🐾',
+      msg: '¡Miauuu! Aquí encontrarás postres deliciosos con recipientes y cucharas que también puedes disfrutar. ¡Elige tu sabor favorito! 💚' },
+    { emoji:'🎂', titulo:'¡Nuestros sabores!',
+      msg: '🍌 Plátano · 🍎 Manzana · 🫐 Arándano · 🍓 Fresa · 🍑 Durazno. ¡Cada uno con su propia experiencia única!' },
+    { emoji:'🌱', titulo:'100% Comestible ♻️',
+      msg: 'Nuestros recipientes y cucharas de chocolate son completamente comestibles. ¡Sin desperdicios, con amor! 💙' },
+    { emoji:'🚚', titulo:'¡Pide por WhatsApp!',
+      msg: 'Estamos en Oruro, Bolivia. Envíos a domicilio solo en Oruro. ¡Escríbenos y te atendemos con cariño! 🐾' },
+    { emoji:'🎁', titulo:'¡Promos para ti!',
+      msg: 'Día del Estudiante -20% · Combo Amigos 3+1 · Sorpresa para nuevos clientes. ¡No te las pierdas! 🎉' },
+  ];
+
+  let msgIdx    = 0;
+  let typTimer  = null;
+  let hintHide  = false;
+  let currentUtterance = null;
+
+  function speakMessage() {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(MENSAJE_VOZ);
+    u.lang  = 'es-ES';
+    u.rate  = 0.95;
+    u.pitch = 1.2;
+    // Intentar voz femenina en español
+    const voices = window.speechSynthesis.getVoices();
+    const esvoz  = voices.find(v => v.lang.startsWith('es') && v.name.toLowerCase().includes('fem'))
+                || voices.find(v => v.lang.startsWith('es'));
+    if (esvoz) u.voice = esvoz;
+    currentUtterance = u;
+    window.speechSynthesis.speak(u);
+  }
+
+  function repeatSpeech(e) {
+    e.stopPropagation(); // No re-trigger el gatito
+    speakMessage();
+  }
+
+  function triggerWelcome() {
+    const bubble  = document.getElementById('catBubble');
+    const msgEl   = document.getElementById('cbMsg');
+    const img     = document.getElementById('chefImg');
+    const hint    = document.getElementById('chefHint');
+
+    // Ocultar hint permanentemente al primer clic
+    if (!hintHide) { hint.style.opacity = '0'; hint.style.pointerEvents = 'none'; hintHide = true; }
+
+    // Animar imagen
+    img.style.transform = 'scale(1.1) rotate(-5deg)';
+    setTimeout(() => { img.style.transform = ''; }, 350);
+
+    // Ciclar mensajes
+    const m = MENSAJES_DISPLAY[msgIdx % MENSAJES_DISPLAY.length];
+    msgIdx++;
+
+    // Actualizar globo
+    bubble.querySelector('.cb-emoji').textContent = m.emoji;
+    bubble.querySelector('.cb-title').textContent = m.titulo;
+    msgEl.textContent = '';
+    msgEl.classList.add('cb-typing');
+
+    // Mostrar globo
+    bubble.classList.add('show');
+
+    // Typewriter
+    clearInterval(typTimer);
+    let i = 0;
+    typTimer = setInterval(() => {
+      if (i < m.msg.length) {
+        msgEl.textContent += m.msg[i++];
+      } else {
+        msgEl.classList.remove('cb-typing');
+        clearInterval(typTimer);
+        setTimeout(() => bubble.classList.remove('show'), 5000);
+      }
+    }, 22);
+
+    // Voz (solo en primer mensaje o cada vez)
+    if ('speechSynthesis' in window) {
+      // Esperar que las voces carguen
+      if (window.speechSynthesis.getVoices().length === 0) {
+        window.speechSynthesis.onvoiceschanged = speakMessage;
+      } else {
+        speakMessage();
+      }
+    }
+  }
+
+  /* ── PROMOCIONES: configura aquí los combos y sus precios ── */
+  /* Deja price en null mientras no exista un precio confirmado.
+     Escribe items como lista de productos/sabores/tamaños cuando los definas. */
+  window.ECOBOCADO_PROMOS = window.ECOBOCADO_PROMOS || {
+    christmas: { price: null, items: [], note: '' },
+    newyear: { price: null, items: [], note: '' },
+    birthdayJanuary: { price: null, items: [], note: '' },
+    birthdayDecember: { price: null, items: [], note: '' }
+  };
+  (function initEcoPromotions() {
+    const config = window.ECOBOCADO_PROMOS;
+    Object.keys(config).forEach(key => {
+      const entry = config[key] || {};
+      const priceNode = document.querySelector('[data-promo-price="' + key + '"]');
+      const itemsNode = document.querySelector('[data-promo-items="' + key + '"]');
+      if (priceNode) priceNode.textContent = entry.price !== null && entry.price !== undefined && entry.price !== '' ? 'Bs ' + Number(entry.price).toFixed(2) : 'Por configurar';
+      if (itemsNode) {
+        const items = Array.isArray(entry.items) ? entry.items.filter(Boolean) : [];
+        const parts = [];
+        if (items.length) parts.push('Incluye: ' + items.join(' · '));
+        else parts.push('Contenido del combo: por configurar.');
+        if (entry.note) parts.push(String(entry.note));
+        itemsNode.textContent = parts.join(' ');
+      }
+    });
+
+    const nodes = {
+      days: document.getElementById('promoDays'),
+      hours: document.getElementById('promoHours'),
+      minutes: document.getElementById('promoMinutes'),
+      seconds: document.getElementById('promoSeconds'),
+      note: document.getElementById('christmasCountdownNote'),
+      year: document.getElementById('christmasCountdownYear'),
+      timer: document.getElementById('christmasCountdown')
+    };
+    if (!nodes.timer) return;
+    const pad = value => String(value).padStart(2, '0');
+    function updateChristmasCountdown() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const isChristmasDay = now.getMonth() === 11 && now.getDate() === 25;
+      if (isChristmasDay) {
+        nodes.days.textContent = '🎄'; nodes.hours.textContent = '🎁';
+        nodes.minutes.textContent = '✨'; nodes.seconds.textContent = '💙';
+        nodes.note.textContent = '¡Feliz Navidad! Hoy es el día de celebrar y compartir. 🐾';
+        nodes.year.textContent = year;
+        return;
+      }
+      const targetYear = (now.getMonth() === 11 && now.getDate() > 25) ? year + 1 : year;
+      const target = new Date(targetYear, 11, 25, 0, 0, 0, 0);
+      const remaining = Math.max(0, target.getTime() - now.getTime());
+      const totalSeconds = Math.floor(remaining / 1000);
+      nodes.days.textContent = String(Math.floor(totalSeconds / 86400));
+      nodes.hours.textContent = pad(Math.floor((totalSeconds % 86400) / 3600));
+      nodes.minutes.textContent = pad(Math.floor((totalSeconds % 3600) / 60));
+      nodes.seconds.textContent = pad(totalSeconds % 60);
+      nodes.year.textContent = targetYear;
+      nodes.note.textContent = 'Cuenta regresiva para Navidad · ' + targetYear;
+    }
+    updateChristmasCountdown();
+    window.setInterval(updateChristmasCountdown, 1000);
+  })();
+
+  /* ── GALERÍA: filtros y botón Ver más fotos ── */
+  (function initEcoGallery() {
+    const grid = document.getElementById('ecoGalleryGrid');
+    if (!grid) return;
+    const cards = Array.from(grid.querySelectorAll('.g-item'));
+    const filters = Array.from(document.querySelectorAll('[data-gallery-filter]'));
+    const note = document.getElementById('galleryCategoryNote');
+    const moreBtn = document.getElementById('galleryMoreBtn');
+    const extra = document.getElementById('galleryExtra');
+    const labels = {
+      'TODAS':'Mostrando todas las fotografías de EcoBocado.',
+      'PRODUCTOS':'Mostrando nuestros postres y productos.',
+      'LOCAL':'Mostrando fotografías de nuestro local y ambiente.',
+      'CLIENTES FELICES':'Mostrando las fotografías de clientes y recuerdos compartidos.',
+      'PROCESO':'Mostrando fotografías de la preparación de nuestros postres.'
+    };
+    filters.forEach(btn => btn.addEventListener('click', () => {
+      const category = btn.dataset.galleryFilter;
+      filters.forEach(item => {
+        const active = item === btn;
+        item.classList.toggle('active', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
+      cards.forEach(card => { card.hidden = category !== 'TODAS' && card.dataset.category !== category; });
+      if (note) note.textContent = labels[category] || '';
+    }));
+    if (moreBtn && extra) moreBtn.addEventListener('click', () => {
+      const open = !extra.classList.contains('open');
+      extra.classList.toggle('open', open);
+      extra.setAttribute('aria-hidden', String(!open));
+      moreBtn.setAttribute('aria-expanded', String(open));
+      moreBtn.innerHTML = open ? '🙈 Ver menos fotos' : '📸 Ver más fotos 💙';
+      if (open) extra.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+    // La galería inicia mostrando las dos fotos principales de productos.
+    cards.forEach(card => { card.hidden = card.dataset.category !== 'PRODUCTOS'; });
+    filters.forEach(btn => {
+      const active = btn.dataset.galleryFilter === 'PRODUCTOS';
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+    if (note) note.textContent = labels.PRODUCTOS;
+  })();
+
+  /* Restaurar el carrito guardado en este mismo navegador. */
+  updateCartUI();
+
+  /* ── FALLBACK IMÁGENES ── */
+  document.querySelectorAll('img').forEach(img => {
+    img.addEventListener('error', function() {
+      this.style.background = 'linear-gradient(135deg,#BDEBFF,#65C8F0)';
+      this.style.minHeight  = '60px';
+    });
+  });
+  </script>
+
+</body>
+</html>
